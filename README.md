@@ -1,226 +1,194 @@
-# When does off-block Hessian curvature help an optimization step?
+# Do off-block Hessian terms help correct K-FAC steps?
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.01335-b31b1b.svg)](https://arxiv.org/abs/2611.01335)
-[![DOI](https://zenodo.org/badge/1441269179.svg)](https://doi.org/10.5281/zenodo.23914947)
+Code and data for the article by **Maxim Bolshim and Alexander Kugaevskikh**.
 
-Research code and experimental records for **When does off-block Hessian curvature help an optimization step?**
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23914947.svg)](https://doi.org/10.5281/zenodo.23914947)
 
-**Maxim Bolshim, Alexander Kugaevskikh** · Software version **3.0.0**
-
-**Journal target:** [Optimization Methods and Software](https://www.tandfonline.com/journals/goms20).
-
-Should an off-block Hessian correction be discarded if testing it alone raises
-minibatch loss? At the proposed scale, that decision can discard a combination
-that improves on the base step. We measure both the missed improvement and the
-gain from rescaling the remaining correction.
-
-[Preprint](https://arxiv.org/abs/2611.01335) |
-[Preprint PDF](https://arxiv.org/pdf/2611.01335) |
-[Archived code and data](https://doi.org/10.5281/zenodo.23914947) |
-[Reproduce results](#reproduce-the-paper-results) |
-[Experimental data](data/README.md) |
-[Reproduction guide](REPRODUCING.md) |
-[Citation](#citation)
+[Reproduce the results](#reproduce-the-results) · [Experimental data](#experimental-data) · [Reproduction guide](REPRODUCTION.md) · [Citation](#citation)
 
 ## Overview
 
-- **What the grouping omits.** The squared Frobenius fraction `Phi` measures
-  off-block mass. The diagonal-block norms give a sharp upper bound for that
-  fraction in positive semidefinite matrices with the same norm profile.
-  Comparing mass with this reference distinguishes a change in the diagonal
-  profile from a change in mass relative to that profile. Regrouping fixed
-  ResNet-18 weights from stages to layers moves the estimate across its own
-  partition-specific reference in all six CIFAR-100 checkpoint/input comparisons
-  under the conditional probe screen.
-- **What the omitted component does to a step.** On Stanford Cars, nine saved
-  ResNet-50 checkpoints from three K-FAC trajectories each have two paired
-  subspace draws. At unit scale, the off-block correction alone raises loss in
-  17 of 18 comparisons. The combination beats the remainder in ten, including
-  nine of those 17. At **seed 42, step 60**, only the combination improves on
-  the base step and passes the safeguard in both draws. Matching the correction
-  norms leaves the combination unchanged there, but shortening the remainder
-  gives a lower loss still. Norm matching reverses seven of the ten preferences.
-  The full training runs did not demonstrate a training gain.
+A change in the weights of one layer can affect the gradient in another.
+The off-block terms of the loss Hessian describe these interactions between
+groups of parameters.
 
-A separate diagnostic on those nine checkpoints compares the predicted and
-measured slopes along the original correction at the **base-step endpoint**.
-Their signs differ at four checkpoints; seed 42, step 60 is not one of them.
-See [the record-level checks](REPRODUCING.md#checking-the-main-comparisons)
-for the corresponding data and field names.
+K-FAC uses an approximation to the Fisher matrix to choose the initial step.
+We use the Hessian to calculate the residual of the damped quadratic model
+at that step.
+At fixed weights we apply the same linear map twice: first to the full residual,
+then to the remainder after subtracting the off-block contribution. We call
+the resulting vectors the full and remainder corrections. Their difference
+is the off-block component.
 
-## About this revision
+Consider ResNet-18 on CUB-200-2011 at step 20 of run 105 (Supplement S1, Table E.4).
+The K-FAC step brought the cross-entropy to 2.54388. Adding the off-block component
+raised it to 2.58753. With the remainder already in place, adding **the same vector**
+lowered the loss from 1.99131 to 1.96681.
 
-This is a revision of the same manuscript as the [earlier preprint](https://arxiv.org/abs/2611.01335v3).
-After the earlier submissions, we reread the paper and found that its main
-result was hard to identify. The text did not clearly distinguish a combined
-correction that beats the remainder from one that also improves on the base
-step. We revised the abstract, results, discussion and captions to make those
-comparisons explicit and to show separately what changes when the remainder
-is shortened. This editorial revision did not change the measurements.
+Was the full correction pointing in a better direction? We kept the direction of the
+remainder and increased its length by 15.6% to match the full correction. The loss
+fell to 1.92265, below that of the full correction. Shortening the full correction to
+the original length of the remainder gave the same ordering.
+
+We made these comparisons at 60 checkpoints from 20 runs of ResNet-18 and ResNet-50
+on Stanford Cars and CUB-200-2011. Before the acceptance tests, the full correction
+beat the remainder on the construction minibatch at 24 checkpoints. At 17 of those
+24, the off-block component raised the loss on its own. **At 15 of the 24, the
+remainder won at both matched lengths.**
 
 ## Installation
 
-Use Python 3.12, GNU Make and a Linux environment. From the repository root:
+The GitHub repository includes the measurements for all the tables and figures.
+On Linux with Python 3.12, GNU Make and uv, run these commands from the
+repository root:
 
 ```sh
-python3.12 -m venv .venv
+uv sync --locked
 . .venv/bin/activate
-make install PYTHON=python
+make smoke
 ```
 
-`requirements.lock` pins the tested dependency versions. Optional frozen
-Hugging Face model experiments also require:
+This installs the project, NumPy and SciPy at the versions in [uv.lock](uv.lock).
+The [installation guide](REPRODUCTION.md#installation-and-first-check) also covers
+pip, the full PyTorch environment and how to check the installation.
 
-```sh
-python -m pip install -c requirements.lock '.[llm]'
-```
-
-Reporting and the CPU tests use the bundled data and synthetic examples.
-Large-network measurements require suitable hardware and the relevant datasets
-and model weights. Dataset/model acquisition is separate from installation.
-
-A small example of the profile references:
+`make smoke` prints the losses from the example above. From the same directory,
+run the following Python code to compare the two starting points and then
+match the correction lengths:
 
 ```python
-from hessian.phi_baselines import phi_null, phi_sep
+from pathlib import Path
+from off_block_hessian.analysis.transfer import checkpoints
+from off_block_hessian.records.article import paired_states
 
-print(phi_null([2, 2]))     # 0.5: size-only reference
-print(phi_sep([1.0, 1.0]))  # 0.5: PSD ceiling for equal diagonal-block norms
+states = checkpoints(paired_states(Path.cwd(), "P"))
+point = states["resnet18-cub", 105, 20]
+a = point.a.loss
+
+print(a["off"] - a["base"])
+print(a["full"] - a["rest"])
+print(a["full"] - a["rest_F"])
 ```
 
-## Reproduce the paper results
+The off-block component raises the loss by 0.04365 on its own and lowers it
+by 0.02451 when added to the remainder. At the same correction length, the
+full correction gives a loss 0.04416 higher than the rescaled remainder.
 
-After installation:
+What happens on other images? Replace `point.a.loss` with `point.b` to use
+the mean loss on four further training minibatches (B1–B4). The mean difference
+`full` minus `rest` changes sign to +0.02775. The updates stay fixed; the images
+and batch-normalisation statistics change.
+
+## Reproduce the results
 
 ```sh
-make reproduce PYTHON=python
-make export-data PYTHON=python
+make verify-data
+make tables OUT=runs/tables
 ```
 
-`make reproduce` generates the article's 27 LaTeX tables, figures and numerical
-macro files in `build/reporting/`. `make export-data` writes observation tables
-to `build/tables/`; the export directory must be new.
+Open `runs/tables/tables.txt` for the four tables in the article and the 45 in
+Supplement S1. Table 3 compares isolated and conditional effects in the pilot
+and both main constructions. Table E.4 gives the individual loss differences.
+The [table index](data/study/tables.csv) lists the corresponding TeX files.
+Use `make reproduce OUT=runs/article` to include the [five PDF figures](REPRODUCTION.md#figures).
 
-Both commands use the bundled `data/` directory. They require no training,
-checkpoints, source datasets or GPU. See [REPRODUCING.md](REPRODUCING.md) for
-individual resources and the proposal/residual contrast exports.
+## Experimental data
 
-### Experimental records
+The [checkpoint measurements](data/directions/) and [pilot observations](data/pilot/)
+ship with the software. The base installation computes tables and figure
+coordinates on a CPU. `make export-data OUT=runs/records` writes
+`runs/records/losses.csv`. Each row gives the losses of nine proposed or
+reference updates on one minibatch. A negative difference between `full`
+and `rest` favours the full correction.
 
-The [data directory](data/README.md) contains the scientific inputs for reporting
-and readable observation tables. It preserves individual seeds and states,
-failed or unresolved outcomes, and the distinction between raw proposals and
-applied steps. The exp11 seed-42 repeat is a separate run, rather than an
-additional independent seed.
+Use `cell`, `seed` and `step` to find the same network state across constructions.
+P selects block pairs by normalised coupling. S repeats P at the same weights
+with new random probes and starting vectors. M selects pairs by squared block
+norm at 45 of the 60 checkpoints. P and S cover the construction batch A and
+four further training batches B1–B4. M covers A only.
 
-Rebuilding results from recorded measurements is distinct from repeating the
-measurements. Fresh measurements require compatible model states, inputs and
-software. The bundled geometry diagnostics are scalar records; recalculating
-them from basis factors requires those factors separately.
+The [reuse examples](REPRODUCTION.md#which-checkpoints-account-for-both-results) show
+how to find the checkpoints shared by the two subsets and predict the effect of
+halving a correction. For other questions, the [companion datasets](data/README.md#separate-datasets)
+on Zenodo let you download just the inputs you need:
 
-## Run experiments
+| Question                                                     | Data and calculation                                                                                                                                                                               |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| How much of the off-block action lies in each subspace?      | [Off-block Hessian measurements](REPRODUCTION.md#work-with-one-checkpoint): `observations.zip` and `reduced-systems.zip`                                                                           |
+| What loss would a different step give?                       | [Network checkpoints and correction tensors](REPRODUCTION.md#repeat-a-network-evaluation): one ZIP from `checkpoints.csv`                                                                          |
+| How sensitive are the results to the basis or the partition? | [Pilot tensors and CIFAR-100 weights](REPRODUCTION.md#pilot-and-cifar-100-tensors): `pilot.csv` and `cifar.csv` index separate studies; `controls.csv` identifies the pilot calibration and checks |
 
-Use the installed commands to inspect the available protocols:
+To [regenerate the tensors](REPRODUCTION.md#recreate-the-tensors-from-the-training-inputs),
+start with the training images and initial weights. `regenerate batches`
+recreates the minibatches on CPU. `regenerate trajectory` runs K-FAC and
+constructs the corrections on a GPU.
 
-```sh
-curv-experiment exp7 --help
-curv-experiment exp8 --help
-curv-experiment exp9 --help
-curv-experiment exp10 --help
-curv-experiment exp11 --help
-curv-pilot --help
-curv-crossing --help
-```
+## Compare the recorded proposals
 
-| Family | Entry point | Inputs |
-| --- | --- | --- |
-| K-FAC/EKFAC corrections | `curv-experiment exp7 --profile b1` | Stanford Cars and pretrained ResNet-50 weights |
-| Convolutional block mass | `curv-experiment exp8 --profile a1` | CIFAR-100; saved checkpoints for remeasurement |
-| Frozen transformers | `curv-experiment exp9 --profile a3_llm` | Optional dependencies and cached model weights |
-| Conditioning | `curv-experiment exp10` | Synthetic examples or the selected model/data |
-| Finite-step validity | `curv-experiment exp11 --profile b1` | Dataset/model inputs; trains the selected trajectory |
-| Captured-state comparisons | `curv-pilot` | Captured states and embedded input batches |
-| Stage/layer crossing | `curv-crossing` | Saved states, CIFAR-100 and a prepared manifest |
+The commands below use the base installation and the included measurements.
 
-For example, a convolutional measurement run is:
+| Task                                                                            | Command                                                  | Result                                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
+| Inspect [one checkpoint](REPRODUCTION.md#check-one-result)                      | `off-block-hessian inspect resnet18-cub 105 20`          | Full-precision losses on A and B1–B4        |
+| Inspect the second construction                                                 | `off-block-hessian inspect resnet18-cub 105 20 --draw S` | The second construction at the same weights |
+| Inspect the [mass-ranked construction](REPRODUCTION.md#selection-by-block-mass) | `off-block-hessian inspect resnet18-cub 105 20 --draw M` | Mass-ranked proposals on A                  |
+| Compare P with S                                                                | `off-block-hessian export --paired runs/paired`          | Paired outcomes, model checks and a report  |
 
-```sh
-curv-experiment exp8 --profile a1 --data-root /path/to/cifar \
-  --output-dir /path/to/new-run
-```
-
-CIFAR input paths use `--data-root` or `DAG_HESSE_DATA_ROOT`; Stanford Cars uses
-`DAG_HESSE_CARS_ROOT`. Downloads require explicit `--allow-downloads`. Follow the
-dataset and model licences when obtaining inputs. Measurement jobs are separate
-from reporting, tests and packaging. For residual-ablation measurement and
-collection commands, `--protected-root /path/to/corpus` additionally prevents
-outputs within or above that data tree; supplied input paths are always protected.
+For [new measurements](REPRODUCTION.md#new-measurements), install
+`python -m pip install '.[measure]'`. The guide describes the
+[primary construction](REPRODUCTION.md#primary-construction), the
+[repeat at saved checkpoints](REPRODUCTION.md#new-probes-at-saved-checkpoints)
+and the [CIFAR-100 comparison in Table 2](REPRODUCTION.md#cifar-100-profiles-for-table-2).
 
 ## Repository structure
 
-| Path | Contents |
-| --- | --- |
-| `src/hessian/` | Parameter-space Hessian estimators, spectra and block diagnostics |
-| `src/secondorder/` | K-FAC/EKFAC adapters, reduced corrections and safeguards |
-| `src/experiments/` | Models, training and measurement interfaces |
-| `src/paper_data/` | Numerical analysis, reporting and observation exports |
-| `data/` | Bundled scientific records and readable tables |
-| `tests/` | Numerical and functional tests |
-| `scripts/` | Packaging and factor-based geometry diagnostics |
+| Path                                                                       | Contents                                                                                                                                                                                               |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`src/off_block_hessian/hessian/`](src/off_block_hessian/hessian/)         | Hessian products, block norms and spectra                                                                                                                                                              |
+| [`src/off_block_hessian/corrections/`](src/off_block_hessian/corrections/) | Fisher preconditioners and correction maps                                                                                                                                                             |
+| [`src/off_block_hessian/experiments/`](src/off_block_hessian/experiments/) | Training and measurements at saved weights                                                                                                                                                             |
+| [`src/off_block_hessian/records/`](src/off_block_hessian/records/)         | Reading and checking measurements                                                                                                                                                                      |
+| [`src/off_block_hessian/analysis/`](src/off_block_hessian/analysis/)       | [Matched comparisons](src/off_block_hessian/analysis/comparisons.py), [batch transfer](src/off_block_hessian/analysis/transfer.py) and [quadratic scores](src/off_block_hessian/analysis/quadratic.py) |
+| [`src/off_block_hessian/reporting/`](src/off_block_hessian/reporting/)     | Tables, figures and numerical exports                                                                                                                                                                  |
+| [`data/`](data/README.md)                                                  | Study design, observations and reduced models                                                                                                                                                          |
+| [`tests/`](tests/)                                                         | Numerical and functional tests                                                                                                                                                                         |
 
 ## Development
 
+For development, add the measurement and test dependencies:
+
 ```sh
-make test PYTHON=python          # Functional CPU tests
-make lint PYTHON=python          # Ruff
-make format-check PYTHON=python  # Formatting
-make typecheck PYTHON=python     # mypy
-make check PYTHON=python         # All four checks
+uv sync --locked --extra measure --extra dev
+. .venv/bin/activate
+make check PYTHON=python
 ```
 
-GPU-only tests are skipped in CPU runs. `THREADS` controls CPU threading and
-defaults to 2. `DATA_ROOT`, `DATA_DIR`, `BUILD_DIR` and `EXPORT_DIR` select input
-and output locations.
-
-`make clean` removes named generated outputs under `BUILD_DIR`, preserving
-source, data and environments. `make release` creates a source-and-data archive
-under `working/build/release/`; it performs no upload.
+`make check` runs Ruff, mypy and the CPU tests. For a pip environment,
+`make install PYTHON=python` installs the same extras from [pyproject.toml](pyproject.toml).
+`make release` builds a local source ZIP in `build/sdk/release/`.
 
 ## Citation
 
-If you use the code or experimental records, please cite the [arXiv preprint](https://arxiv.org/abs/2611.01335):
+Cite the software release and each dataset you use. The [Zenodo
+DOI](https://doi.org/10.5281/zenodo.23914947) below identifies the software series.
+The [preprint](https://arxiv.org/abs/2611.01335) describes an
+earlier stage of the study.
 
 ```bibtex
-@misc{bolshim2026profile,
-  title         = {When does off-block {Hessian} curvature help an optimization step?},
-  author        = {Bolshim, Maxim and Kugaevskikh, Alexander},
-  year          = {2026},
-  eprint        = {2611.01335},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.LG},
-  url           = {https://arxiv.org/abs/2611.01335}
+@software{bolshim2026offblockhessian,
+  title     = {Do off-block {Hessian} terms help correct {K-FAC} steps?},
+  author    = {Bolshim, Maxim and Kugaevskikh, Alexander},
+  year      = {2026},
+  version   = {4.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.23914947}
 }
 ```
 
-For the software and experimental records, the following DOI identifies the
-project across all releases. To cite a specific release, use its version and
-version-specific DOI from Zenodo (for example, [release 2.0.0](https://doi.org/10.5281/zenodo.24343776)).
+Machine-readable citation: [CITATION.cff](CITATION.cff).
 
-```bibtex
-@software{bolshim2026curvblockdiscard,
-  title  = {When does off-block {Hessian} curvature help an optimization step?},
-  author = {Bolshim, Maxim and Kugaevskikh, Alexander},
-  year   = {2026},
-  doi    = {10.5281/zenodo.23914947},
-  url    = {https://doi.org/10.5281/zenodo.23914947}
-}
-```
+## Licence
 
-Software citation metadata are provided in [CITATION.cff](CITATION.cff).
-
-## License
-
-The source code and authors' experimental records are licensed under the
-[MIT License](LICENSE); the data notice is in [data/LICENSE](data/LICENSE).
-Scientific citation is requested, not an additional licence condition.
-Third-party datasets, model weights and dependencies retain their own terms.
+[MIT](LICENSE) covers the code and the authors' [experimental records](data/LICENSE).
+See [data sources and terms](data/README.md#data-sources-and-terms) for third-party
+inputs.

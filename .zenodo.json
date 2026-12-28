@@ -1,15 +1,15 @@
 {
-  "title": "When does off-block Hessian curvature help an optimization step?",
+  "title": "Do off-block Hessian terms help correct K-FAC steps?",
   "upload_type": "software",
-  "version": "3.0.0",
-  "description": "Testing an off-block Hessian correction alone can discard a combined step that lowers minibatch loss. The code and records compare the standalone, remainder-only and combined corrections at a fixed base step, then test whether shortening the remainder changes the choice. A reference based on diagonal-block norms separates changes in the curvature profile from changes in relative off-block mass. Code and author-owned records are MIT-licensed; third-party inputs retain their own terms.",
+  "version": "4.0.0",
+  "description": "This software tests how the off-block terms of the loss Hessian affect a correction to a K-FAC step. At each checkpoint, it compares the full correction with the remainder after removing the off-block contribution to the residual. It also compares directions at matched lengths and evaluates the same updates on other training minibatches. The included measurements reproduce the article tables and figures on a CPU. Researchers can use the companion datasets to evaluate new updates at saved network states. The MIT licence covers the code and the authors’ own records. The original providers’ terms apply to third-party data and model weights.",
   "creators": [
     {"name": "Bolshim, Maxim", "affiliation": "ITMO University", "orcid": "0009-0009-3037-9852"},
     {"name": "Kugaevskikh, Alexander", "affiliation": "ITMO University", "orcid": "0000-0002-6676-0518"}
   ],
   "related_identifiers": [
-    {"identifier": "https://arxiv.org/abs/2611.01335", "scheme": "url", "relation": "isSupplementTo"}
+    {"identifier": "https://arxiv.org/abs/2611.01335", "scheme": "url", "relation": "references"}
   ],
   "license": "mit",
-  "keywords": ["Hessian", "block-diagonal preconditioning", "second-order optimization"]
+  "keywords": ["Hessian", "K-FAC", "neural network optimisation", "block-diagonal preconditioning", "step corrections"]
 }

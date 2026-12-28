@@ -17,3 +17,5 @@ SHA256SUMS
 *.pt
 *.pth
 *.ckpt
+!data/SHA256SUMS
+runs/

@@ -1,0 +1,31 @@
+\input{preamble}
+\input{data/example}
+\newcommand{\checkpointpoints}[2]{%
+  \addplot[only marks,black,mark=o,mark size=1.6pt] table[x=#1,y=#2]{data/native-other.dat};
+  \addplot[only marks,black,mark=*,mark size=1.8pt] table[x=#1,y=#2]{data/native-full.dat};
+  \addplot[only marks,black,mark=diamond*,mark size=2.3pt] table[x=#1,y=#2]{data/native-remainder.dat};
+  \addplot[only marks,black,mark=triangle*,mark size=2.7pt] table[x=#1,y=#2]{data/native-mixed.dat};}
+\begin{document}
+\begin{preview}
+\begin{tikzpicture}
+  \begin{groupplot}[
+    group style={group size=2 by 1,horizontal sep=8mm,y descriptions at=edge left},
+    width=66mm,height=43mm,scale only axis,
+    xlabel={\(\Delta\mathrm{CE}_A\)},ylabel={\(\overline{\Delta\mathrm{CE}}_B\)},
+    xmin=-4.07217,xmax=3.68951,ymin=-4.78757,ymax=3.04151,
+    xtick={-3.10311,-1.53882,0,1.53882,3.10311},xticklabels={\(-.5\),\(-.1\),0,.1,.5},
+    ytick={-4.48751,-3.10311,-1.53882,0,1.53882},yticklabels={\(-2\),\(-.5\),\(-.1\),0,.1}]
+    \nextgroupplot[title={(a) \(f,\ b\)}]
+    \draw[dotted] (axis cs:-4.07217,0)--(axis cs:3.68951,0)
+                  (axis cs:0,-4.78757)--(axis cs:0,3.04151);
+    \checkpointpoints{x}{y}
+    \draw[<-] (axis cs:\ExampleX,\ExampleY) -- ++(-5mm,4mm) node[above left,inner sep=.5pt] {\small 105};
+    \nextgroupplot[title={(b) \(f,\ b_F\)}]
+    \draw[dotted] (axis cs:-4.07217,0)--(axis cs:3.68951,0)
+                  (axis cs:0,-4.78757)--(axis cs:0,3.04151);
+    \checkpointpoints{xF}{yF}
+    \draw[<-] (axis cs:\ExampleXF,\ExampleYF) -- ++(5mm,-4mm) node[below right,inner sep=.5pt] {\small 105};
+  \end{groupplot}
+\end{tikzpicture}
+\end{preview}
+\end{document}

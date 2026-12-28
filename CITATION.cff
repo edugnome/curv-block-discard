@@ -1,18 +1,20 @@
 cff-version: 1.2.0
-title: "When does off-block Hessian curvature help an optimization step?"
-message: "If you use this software or its experimental records, please cite the arXiv preprint below and identify the software version used."
+title: "Do off-block Hessian terms help correct K-FAC steps?"
+message: "Please cite this software by title, authors and version. The concept DOI identifies the series."
 type: software
 license: MIT
-version: "3.0.0"
+version: "4.0.0"
 url: "https://doi.org/10.5281/zenodo.23914947"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23914947"
     description: "Zenodo concept DOI for all software releases."
 abstract: >-
-  Testing an off-block Hessian correction alone can discard a combined step that lowers minibatch loss.
-  The code and records compare the standalone, remainder-only and combined corrections at a fixed base step, then test whether shortening the remainder changes the choice.
-  A reference based on diagonal-block norms separates changes in the curvature profile from changes in relative off-block mass.
+  Research software and measurements for studying how the off-block Hessian
+  term in the residual affects a correction to a K-FAC step. At fixed network
+  checkpoints, the study compares corrections at matched lengths, varies the
+  choice of subspace and evaluates the resulting steps on separate training
+  minibatches.
 authors:
   - given-names: Maxim
     family-names: Bolshim
@@ -24,18 +26,7 @@ authors:
     affiliation: "ITMO University"
 keywords:
   - Hessian
+  - K-FAC
+  - neural network optimisation
   - block-diagonal preconditioning
-  - second-order optimization
-preferred-citation:
-  type: article
-  title: "When does off-block Hessian curvature help an optimization step?"
-  authors:
-    - given-names: Maxim
-      family-names: Bolshim
-      orcid: "https://orcid.org/0009-0009-3037-9852"
-    - given-names: Alexander
-      family-names: Kugaevskikh
-      orcid: "https://orcid.org/0000-0002-6676-0518"
-  journal: arXiv
-  year: 2026
-  url: "https://arxiv.org/abs/2611.01335"
+  - step corrections

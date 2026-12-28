@@ -7,21 +7,24 @@ import torch
 import torch.nn as nn
 from torchvision.models.resnet import Bottleneck
 
-from experiments.models import SegmentedResNet18, SegmentedResNet50
-from experiments.regroup import LEVELS, Regrouped
+from off_block_hessian.experiments.models import SegmentedResNet18, SegmentedResNet50
+from off_block_hessian.experiments.regroup import LEVELS, Regrouped
 
 
 @pytest.fixture
 def resnet18() -> SegmentedResNet18:
+    """Construct a network of basic residual blocks."""
     return SegmentedResNet18(num_classes=10)
 
 
 @pytest.fixture
 def resnet50() -> SegmentedResNet50:
+    """Construct a bottleneck ResNet from random initial weights."""
     return SegmentedResNet50(num_classes=10, pretrained=False)
 
 
 def _params(groups: dict[str, list[nn.Parameter]]) -> list[int]:
+    """Collect sorted, identity-based parameter references."""
     return sorted(id(p) for ps in groups.values() for p in ps)
 
 
@@ -29,7 +32,9 @@ def _params(groups: dict[str, list[nn.Parameter]]) -> list[int]:
 def test_every_level_is_a_partition_of_the_trainable_parameters(
     level: str, resnet18: SegmentedResNet18
 ) -> None:
+    """Each level assigns every trainable parameter to exactly one group."""
     groups = Regrouped(resnet18, level).get_param_groups()
+
     flat = _params(groups)
     assert len(flat) == len(set(flat)), "a parameter appears in two groups"
     expected = sorted(id(p) for p in resnet18.parameters() if p.requires_grad)
@@ -37,17 +42,27 @@ def test_every_level_is_a_partition_of_the_trainable_parameters(
 
 
 def test_stage_reproduces_the_model_s_own_grouping(resnet18: SegmentedResNet18) -> None:
-    assert list(Regrouped(resnet18, "stage").get_param_groups()) == list(
-        resnet18.get_param_groups()
-    )
+    """The stage level preserves the original groups and their coordinates."""
+    restored = Regrouped(resnet18, "stage").get_param_groups()
+    original = resnet18.get_param_groups()
+    assert list(restored) == list(original)
+
+    for name in original:
+        assert list(map(id, restored[name])) == list(map(id, original[name]))
 
 
 def test_layer_is_the_kfac_granularity(resnet18: SegmentedResNet18) -> None:
+    """Every convolution and linear module has an exact layer group."""
     groups = Regrouped(resnet18, "layer").get_param_groups()
-    assert len(groups) >= 20, "ResNet-18 has 20 conv/linear modules"
+
+    for name, module in resnet18.named_modules():
+        if isinstance(module, (nn.Conv2d, nn.Linear)):
+            expected = sorted(id(p) for p in module.parameters())
+            assert _params({name: groups[name]}) == expected
 
 
 def test_an_unknown_level_is_rejected(resnet18: SegmentedResNet18) -> None:
+    """Reject granularity names outside the supported levels."""
     with pytest.raises(ValueError):
         Regrouped(resnet18, "nosuch")
 
@@ -55,6 +70,7 @@ def test_an_unknown_level_is_rejected(resnet18: SegmentedResNet18) -> None:
 def test_the_adapter_is_transparent_to_the_forward_pass(
     resnet18: SegmentedResNet18,
 ) -> None:
+    """Regrouping preserves the output of the forward pass."""
     x = torch.randn(2, 3, 32, 32)
     torch.testing.assert_close(Regrouped(resnet18, "layer")(x), resnet18(x))
 
@@ -63,11 +79,9 @@ def test_the_adapter_is_transparent_to_the_forward_pass(
 def test_every_level_partitions_a_bottleneck_backbone_into_at_least_two_groups(
     level: str, resnet50: SegmentedResNet50
 ) -> None:
-    """ResNet-50 is built from Bottleneck, not BasicBlock; a leaf-class list that only
-    recognises BasicBlock collapses every level but "stage" into one "rest" group -
-    trivially complete and disjoint, so the plain partition check above cannot catch it.
-    """
+    """Each level partitions the Bottleneck backbone into at least two disjoint groups."""
     groups = Regrouped(resnet50, level).get_param_groups()
+
     assert len(groups) >= 2, f"{level!r} did not partition the Bottleneck backbone"
     flat = _params(groups)
     assert len(flat) == len(set(flat)), "a parameter appears in two groups"
@@ -78,28 +92,35 @@ def test_every_level_partitions_a_bottleneck_backbone_into_at_least_two_groups(
 def test_block_on_resnet50_yields_one_group_per_bottleneck(
     resnet50: SegmentedResNet50,
 ) -> None:
-    n_bottlenecks = sum(1 for m in resnet50.modules() if isinstance(m, Bottleneck))
-    assert n_bottlenecks == 16, "ResNet-50 is 3+4+6+3 Bottleneck blocks"
+    """A residual block group contains all parameters of its matching subtree."""
+
     groups = Regrouped(resnet50, "block").get_param_groups()
-    assert sum(1 for name in groups if name != "rest") == n_bottlenecks
+
+    for name, module in resnet50.named_modules():
+        if isinstance(module, Bottleneck):
+            expected = sorted(id(p) for p in module.parameters())
+            assert _params({name: groups[name]}) == expected
 
 
 class _NoResidualBlocks(nn.Module):
-    """Two Linear layers, no BasicBlock/Bottleneck: exercises the degenerate-level guard
-    without reaching for a real backbone."""
+    """A two-layer linear model with zero residual blocks."""
 
     def __init__(self) -> None:
+        """Give each of the two linear layers its own trainable parameters."""
         super().__init__()
         self.fc1 = nn.Linear(4, 4)
         self.fc2 = nn.Linear(4, 4)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Apply the two linear maps sequentially."""
         return self.fc2(self.fc1(x))
 
     def get_param_groups(self) -> dict[str, list[nn.Parameter]]:
+        """Offer a valid stage-level grouping of the two maps."""
         return {"fc1": list(self.fc1.parameters()), "fc2": list(self.fc2.parameters())}
 
 
 def test_a_level_whose_leaf_class_matches_nothing_is_rejected() -> None:
+    """Reject block granularity when the entire model would fall into the remainder."""
     with pytest.raises(ValueError):
         Regrouped(_NoResidualBlocks(), "block")

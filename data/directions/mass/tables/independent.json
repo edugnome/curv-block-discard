@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "pairs": 45,
+  "evaluations": 810,
+  "decisions": 360,
+  "blocks": 675,
+  "trajectories": 15,
+  "transitions": 150,
+  "summary_groups": 10,
+  "primary": {
+    "n": 45,
+    "P": 35,
+    "M": 36,
+    "both": 32,
+    "lost": 3,
+    "new": 4,
+    "neither": 6,
+    "agree": 38
+  },
+  "freeze_sha256": "a0cc1a1474c525fb08c404087c0f9e55f81456bbad79c3e4484b97b229307083"
+}

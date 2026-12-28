@@ -1,0 +1,50 @@
+table,title,label,filename,source
+main.1,Study design,tab:design,design.tex,design
+main.2,CIFAR-100 block profiles,str:cifar,cifar.tex,records
+main.3,Isolated and conditional effects,res:ablation,ablation.tex,records
+main.4,Planned comparisons,tab:planned,planned.tex,records
+B.1,Sampling units,tab:design,design.tex,design
+C.1,Numerical errors in the control,tab:geometry,geometry.tex,records
+D.1,Endpoint gradients,tab:pilot,pilot.tex,records
+D.2,Fixed activation decisions,tab:relu-probes,restored-relu.tex,records
+D.3,Original and matched lengths,tab:initial,initial.tex,records
+D.4,Geometry of the pilot bases,tab:nine-bases,restored-basis.tex,records
+D.5,Component effects,tab:components,components.tex,records
+D.6,Two draws at the same weights,tab:combination,combination.tex,records
+D.7,Component losses across scales,tab:pilotarms,pilotarms.tex,records
+D.8,Pair-specific matched lengths,tab:pilotmatches,pilotmatches.tex,records
+D.9,Example with different random probes,tab:104,104.tex,records
+E.1,Outcomes by depth,tab:architecture,architecture.tex,records
+E.2,Stratification by original preference,tab:outcomes,outcomes.tex,records
+E.3,Joint preferences,tab:joint,joint.tex,records
+E.4,Worked example on CUB,tab:105-transfer,restored-example.tex,records
+F.1,Loss tolerances,tab:thresholds,thresholds.tex,records
+F.2,Recurrence at the same checkpoint,tab:overlap,overlap.tex,records
+F.3,Within-run contrasts,tab:runs,runs.tex,records
+F.4,Means across runs,tab:runmeans,runmeans.tex,records
+F.5,Recurrence by configuration,tab:config-recurrence,restored-config.tex,records
+G.1,Original and applied proposals,tab:originalB,original-B.tex,records
+G.2,Joint preferences across batches,tab:jointB,joint-B.tex,records
+G.3,Transfer at the shorter length,tab:stepB,step-B.tex,records
+G.4,Ordering on additional batches,tab:paired-three,paired-three.tex,records
+G.5,Winners at both lengths,tab:two-length-transfer,two-length-transfer.tex,records
+G.6,Choosing on one extra batch,tab:batch-choice,batch-choice.tex,records
+H.1,Model gap at the full correction length,tab:curvgap,curvgap.tex,records
+H.2,Model gap over an interval,tab:interval,interval.tex,records
+H.3,Model and loss at the shorter length,tab:rank,rank.tex,records
+H.4,Interaction at original lengths,tab:interaction6,interaction6.tex,records
+H.5,Ordering under quadratic scores,tab:s60model,model.tex,records
+H.6,Reversing the projection,tab:reciprocal,reciprocal.tex,analytic
+I.1,Accuracy and cost,tab:training,training.tex,records
+I.2,First failed acceptance criterion,tab:rejections,rejections.tex,records
+I.3,Model errors among rejections,tab:armdecomp,armdecomp.tex,records
+I.4,Coupling and directed action,tab:ranktrain,ranktrain.tex,records
+J.1,Hessian profiles,tab:struct-map,struct-map.tex,records
+J.2,Measurements during training,tab:struct-long,struct-long.tex,records
+J.3,Simultaneous partition intervals,tab:crossing,crossing.tex,records
+K.1,Extent of model agreement,val:extents,extents.tex,records
+K.2,Local and secant curvature,val:curv,restored-curv.tex,records
+K.3,Extreme eigenvalues,val:blockspec,blockspec.tex,records
+K.4,Training baselines,val:cost,cost.tex,records
+L.1,Paired disagreements,tab:mass-paired,mass-paired.tex,records
+L.2,Reversals under the mass rule,tab:mass-reversals,mass-reversals.tex,records

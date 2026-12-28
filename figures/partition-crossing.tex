@@ -1,0 +1,20 @@
+\input{preamble}
+\newcommand{\intervals}[1]{%
+  \draw[dashed] (axis cs:1,-.55)--(axis cs:1,5.55);
+  \addplot[only marks,black,mark=square*,mark size=1.75pt,error bars/.cd,x dir=both,x explicit]
+      table[x=S,y=y,x error minus=minus,x error plus=plus]{data/cross-#1-stage.dat};
+  \addplot[only marks,black,mark=o,mark size=1.9pt,error bars/.cd,x dir=both,x explicit]
+      table[x=S,y=y,x error minus=minus,x error plus=plus]{data/cross-#1-layer.dat};}
+\begin{document}
+\begin{preview}
+\begin{tikzpicture}
+  \begin{groupplot}[group style={group size=2 by 1,horizontal sep=8mm,y descriptions at=edge left},
+    width=65mm,height=42mm,scale only axis,xmin=.66,xmax=1.28,xtick={.7,.8,.9,1,1.1,1.2},
+    xlabel={\(S_H\)},ymin=-.55,ymax=5.55,y dir=reverse,
+    ytick={0,1,2,3,4,5},yticklabels={\(42/B_0\),\(42/B_1\),\(43/B_0\),\(43/B_1\),\(44/B_0\),\(44/B_1\)}]
+    \nextgroupplot[title={(a) ResNet-18}]\intervals{resnet18}
+    \nextgroupplot[title={(b) Plain-18}]\intervals{plain_resnet18}
+  \end{groupplot}
+\end{tikzpicture}
+\end{preview}
+\end{document}

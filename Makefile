@@ -1,49 +1,76 @@
 .DEFAULT_GOAL := help
 PYTHON ?= python3
-DATA_ROOT ?= data
-DATA_DIR ?= $(DATA_ROOT)/reporting
-BUILD_DIR ?= build
-EXPORT_DIR ?= $(BUILD_DIR)/tables
-RELEASE_BUILD_DIR ?= working/build
+BUILD_DIR ?= build/sdk
+RELEASE_BUILD_DIR ?= $(BUILD_DIR)
 THREADS ?= 2
+
 export OMP_NUM_THREADS := $(THREADS)
 export MKL_NUM_THREADS := $(THREADS)
 export OPENBLAS_NUM_THREADS := $(THREADS)
+export PYTHONPATH := $(CURDIR)/src
+export PYTHONDONTWRITEBYTECODE := 1
 
-.PHONY: prepare help install lint format-check typecheck test check reproduce export-data release clean
+export PYTHON OUT BUILD_DIR RELEASE_BUILD_DIR
+CLI = "$$PYTHON" -B -m off_block_hessian
+MAINTAIN = "$$PYTHON" -I -B tools/project.py
+
+.PHONY: help install prepare lint format-check typecheck check test clean release
+.PHONY: reproduce tables verify-data smoke export-data
+
 help:
-	@printf '%s\n' \
-	  'install       Install pinned runtime and development dependencies' \
-	  'lint          Run Ruff lint' \
-	  'format-check  Check Ruff formatting' \
-	  'typecheck     Check source, scripts and tests with mypy' \
-	  'test          Run functional CPU tests without model/dataset downloads' \
-	  'check         Run all four quality gates' \
-	  'reproduce     Generate article tables and figures from bundled data' \
-	  'export-data   Export numerical observation tables into a new EXPORT_DIR' \
-	  'release       Package source and bundled data under RELEASE_BUILD_DIR' \
-	  'clean         Remove named generated outputs under BUILD_DIR' \
-	  'Variables: PYTHON, DATA_ROOT, DATA_DIR, BUILD_DIR, EXPORT_DIR, RELEASE_BUILD_DIR, THREADS'
+	@printf '%s\n' 'make smoke         Show the measured losses for one checkpoint' \
+	  'make verify-data   Check file integrity, paired losses and decisions' \
+	  'make tables        Recalculate tables and coordinates on the CPU' \
+	  'make reproduce     Recalculate tables and render five figures'
+
+	@printf '%s\n' 'make export-data   Export observations and contrasts' \
+	  'make install       Install the SDK and development dependencies' \
+	  'make check         Run Ruff, mypy and the CPU tests' \
+	  'make release       Build the source ZIP' \
+	  'OUT is a new directory. PYTHON selects the interpreter.'
+
 install:
-	$(PYTHON) -m pip install -c requirements.lock '.[dev]'
+	"$$PYTHON" -m pip install '.[measure,dev]'
+
+smoke:
+	$(CLI) inspect resnet18-cub 105 20
+
+verify-data:
+	$(CLI) verify-data
+
+reproduce tables: OUT ?= runs/article
+reproduce:
+	$(CLI) reproduce "$$OUT"
+
+tables:
+	$(CLI) reproduce "$$OUT" --tables-only
+
+export-data: OUT ?= runs/records
+export-data:
+	$(CLI) export "$$OUT"
+
 prepare:
-	$(PYTHON) scripts/project.py prepare --build-dir "$(BUILD_DIR)"
+	$(MAINTAIN) prepare --build-dir "$$BUILD_DIR"
+
 lint: prepare
-	$(PYTHON) -m ruff check --cache-dir "$(BUILD_DIR)/ruff" src tests scripts
+	"$$PYTHON" -m ruff check --cache-dir "$$BUILD_DIR/ruff" src tests tools reproduce.py
+
 format-check: prepare
-	$(PYTHON) -m ruff format --check --cache-dir "$(BUILD_DIR)/ruff" src tests scripts
+	"$$PYTHON" -m ruff check --preview --select E2,E3,Q000,COM818 \
+	  --cache-dir "$$BUILD_DIR/ruff" src tests tools reproduce.py
+
 typecheck: prepare
-	$(PYTHON) -m mypy --cache-dir "$(BUILD_DIR)/mypy" src tests scripts
+	"$$PYTHON" -m mypy --cache-dir "$$BUILD_DIR/mypy" src tests tools reproduce.py
+
 test: prepare
 	@test "$(THREADS)" -ge 1 || { echo 'THREADS must be a positive integer'; exit 2; }
-	CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PYTHON) -m pytest -q -o cache_dir="$(BUILD_DIR)/pytest" tests
+	CUDA_VISIBLE_DEVICES='' HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+	  "$$PYTHON" -m pytest -q -o cache_dir="$$BUILD_DIR/pytest" tests
+
 check: lint format-check typecheck test
-reproduce: prepare
-	HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PYTHON) -m paper_data.main --track b --results-dir "$(DATA_DIR)" --output-dir "$(abspath $(BUILD_DIR)/reporting)"
-	HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $(PYTHON) -m paper_data.main --track b-ablation --results-dir "$(DATA_DIR)" --output-dir "$(abspath $(BUILD_DIR)/reporting)"
-export-data: prepare
-	$(PYTHON) -I -m paper_data.exports --data-root "$(DATA_ROOT)" --output-dir "$(abspath $(EXPORT_DIR))"
-release:
-	$(PYTHON) scripts/project.py release --build-dir "$(RELEASE_BUILD_DIR)"
+
+release: verify-data
+	$(MAINTAIN) release --build-dir "$$RELEASE_BUILD_DIR"
+
 clean:
-	$(PYTHON) scripts/project.py clean --build-dir "$(BUILD_DIR)"
+	$(MAINTAIN) clean --build-dir "$$BUILD_DIR"

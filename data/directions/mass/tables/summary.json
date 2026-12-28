@@ -1,0 +1,1162 @@
+{
+  "groups": {
+    "all": {
+      "primary": {
+        "n": 45,
+        "P": 35,
+        "M": 36,
+        "both": 32,
+        "lost": 3,
+        "new": 4,
+        "neither": 6,
+        "agree": 38
+      },
+      "common_admitted": {
+        "n": 25,
+        "P": 18,
+        "M": 18,
+        "both": 16,
+        "lost": 2,
+        "new": 2,
+        "neither": 5,
+        "agree": 21
+      },
+      "admission": {
+        "n": 45,
+        "P": 28,
+        "M": 25,
+        "both": 25,
+        "lost": 3,
+        "new": 0,
+        "neither": 17,
+        "agree": 42
+      },
+      "order": {
+        "n": 45,
+        "P": 31,
+        "M": 29,
+        "both": 27,
+        "lost": 4,
+        "new": 2,
+        "neither": 12,
+        "agree": 39
+      },
+      "q_event": {
+        "n": 45,
+        "P": 33,
+        "M": 34,
+        "both": 30,
+        "lost": 3,
+        "new": 4,
+        "neither": 8,
+        "agree": 38
+      },
+      "trajectories_both": 12,
+      "same_set": 4,
+      "same_order": 4,
+      "same_rank": 17,
+      "overlap": {
+        "0": 6,
+        "1": 15,
+        "2": 20,
+        "3": 4
+      },
+      "P": {
+        "events": 35,
+        "model_full": 45,
+        "CE_rest": 35,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 33,
+        "q_opposite": 33,
+        "trajectories": 14,
+        "AA": 28,
+        "AA_event": 19,
+        "all_four": 28,
+        "rest_both": 35,
+        "full_both": 9,
+        "admitted_rest_both": 19,
+        "order": 31,
+        "signed": 45,
+        "heads": 70,
+        "ranks": {
+          "28": 25,
+          "29": 17,
+          "30": 3
+        }
+      },
+      "M": {
+        "events": 36,
+        "model_full": 45,
+        "CE_rest": 36,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 34,
+        "q_opposite": 34,
+        "trajectories": 14,
+        "AA": 25,
+        "AA_event": 18,
+        "all_four": 25,
+        "rest_both": 36,
+        "full_both": 9,
+        "admitted_rest_both": 18,
+        "order": 29,
+        "signed": 45,
+        "heads": 39,
+        "ranks": {
+          "26": 1,
+          "27": 10,
+          "28": 33,
+          "29": 1
+        }
+      }
+    },
+    "resnet18-cars": {
+      "primary": {
+        "n": 15,
+        "P": 9,
+        "M": 8,
+        "both": 7,
+        "lost": 2,
+        "new": 1,
+        "neither": 5,
+        "agree": 12
+      },
+      "common_admitted": {
+        "n": 10,
+        "P": 5,
+        "M": 5,
+        "both": 4,
+        "lost": 1,
+        "new": 1,
+        "neither": 4,
+        "agree": 8
+      },
+      "admission": {
+        "n": 15,
+        "P": 12,
+        "M": 10,
+        "both": 10,
+        "lost": 2,
+        "new": 0,
+        "neither": 3,
+        "agree": 13
+      },
+      "order": {
+        "n": 15,
+        "P": 9,
+        "M": 7,
+        "both": 7,
+        "lost": 2,
+        "new": 0,
+        "neither": 6,
+        "agree": 13
+      },
+      "q_event": {
+        "n": 15,
+        "P": 8,
+        "M": 7,
+        "both": 6,
+        "lost": 2,
+        "new": 1,
+        "neither": 6,
+        "agree": 12
+      },
+      "trajectories_both": 3,
+      "same_set": 2,
+      "same_order": 2,
+      "same_rank": 4,
+      "overlap": {
+        "1": 4,
+        "2": 9,
+        "3": 2
+      },
+      "P": {
+        "events": 9,
+        "model_full": 15,
+        "CE_rest": 9,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 8,
+        "q_opposite": 8,
+        "trajectories": 4,
+        "AA": 12,
+        "AA_event": 6,
+        "all_four": 12,
+        "rest_both": 9,
+        "full_both": 6,
+        "admitted_rest_both": 6,
+        "order": 9,
+        "signed": 15,
+        "heads": 15,
+        "ranks": {
+          "28": 5,
+          "29": 10
+        }
+      },
+      "M": {
+        "events": 8,
+        "model_full": 15,
+        "CE_rest": 8,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 7,
+        "q_opposite": 7,
+        "trajectories": 4,
+        "AA": 10,
+        "AA_event": 5,
+        "all_four": 10,
+        "rest_both": 8,
+        "full_both": 7,
+        "admitted_rest_both": 5,
+        "order": 7,
+        "signed": 15,
+        "heads": 18,
+        "ranks": {
+          "26": 1,
+          "27": 1,
+          "28": 13
+        }
+      }
+    },
+    "resnet18-cub": {
+      "primary": {
+        "n": 15,
+        "P": 12,
+        "M": 13,
+        "both": 11,
+        "lost": 1,
+        "new": 2,
+        "neither": 1,
+        "agree": 12
+      },
+      "common_admitted": {
+        "n": 10,
+        "P": 8,
+        "M": 8,
+        "both": 7,
+        "lost": 1,
+        "new": 1,
+        "neither": 1,
+        "agree": 8
+      },
+      "admission": {
+        "n": 15,
+        "P": 11,
+        "M": 10,
+        "both": 10,
+        "lost": 1,
+        "new": 0,
+        "neither": 4,
+        "agree": 14
+      },
+      "order": {
+        "n": 15,
+        "P": 11,
+        "M": 12,
+        "both": 11,
+        "lost": 0,
+        "new": 1,
+        "neither": 3,
+        "agree": 14
+      },
+      "q_event": {
+        "n": 15,
+        "P": 11,
+        "M": 12,
+        "both": 10,
+        "lost": 1,
+        "new": 2,
+        "neither": 2,
+        "agree": 12
+      },
+      "trajectories_both": 4,
+      "same_set": 2,
+      "same_order": 2,
+      "same_rank": 7,
+      "overlap": {
+        "1": 2,
+        "2": 11,
+        "3": 2
+      },
+      "P": {
+        "events": 12,
+        "model_full": 15,
+        "CE_rest": 12,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 11,
+        "q_opposite": 11,
+        "trajectories": 5,
+        "AA": 11,
+        "AA_event": 8,
+        "all_four": 11,
+        "rest_both": 12,
+        "full_both": 3,
+        "admitted_rest_both": 8,
+        "order": 11,
+        "signed": 15,
+        "heads": 15,
+        "ranks": {
+          "28": 6,
+          "29": 6,
+          "30": 3
+        }
+      },
+      "M": {
+        "events": 13,
+        "model_full": 15,
+        "CE_rest": 13,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 12,
+        "q_opposite": 12,
+        "trajectories": 5,
+        "AA": 10,
+        "AA_event": 8,
+        "all_four": 10,
+        "rest_both": 13,
+        "full_both": 2,
+        "admitted_rest_both": 8,
+        "order": 12,
+        "signed": 15,
+        "heads": 15,
+        "ranks": {
+          "28": 14,
+          "29": 1
+        }
+      }
+    },
+    "resnet50-cub": {
+      "primary": {
+        "n": 15,
+        "P": 14,
+        "M": 15,
+        "both": 14,
+        "lost": 0,
+        "new": 1,
+        "neither": 0,
+        "agree": 14
+      },
+      "common_admitted": {
+        "n": 5,
+        "P": 5,
+        "M": 5,
+        "both": 5,
+        "lost": 0,
+        "new": 0,
+        "neither": 0,
+        "agree": 5
+      },
+      "admission": {
+        "n": 15,
+        "P": 5,
+        "M": 5,
+        "both": 5,
+        "lost": 0,
+        "new": 0,
+        "neither": 10,
+        "agree": 15
+      },
+      "order": {
+        "n": 15,
+        "P": 11,
+        "M": 10,
+        "both": 9,
+        "lost": 2,
+        "new": 1,
+        "neither": 3,
+        "agree": 12
+      },
+      "q_event": {
+        "n": 15,
+        "P": 14,
+        "M": 15,
+        "both": 14,
+        "lost": 0,
+        "new": 1,
+        "neither": 0,
+        "agree": 14
+      },
+      "trajectories_both": 5,
+      "same_set": 0,
+      "same_order": 0,
+      "same_rank": 6,
+      "overlap": {
+        "0": 6,
+        "1": 9
+      },
+      "P": {
+        "events": 14,
+        "model_full": 15,
+        "CE_rest": 14,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 14,
+        "q_opposite": 14,
+        "trajectories": 5,
+        "AA": 5,
+        "AA_event": 5,
+        "all_four": 5,
+        "rest_both": 14,
+        "full_both": 0,
+        "admitted_rest_both": 5,
+        "order": 11,
+        "signed": 15,
+        "heads": 40,
+        "ranks": {
+          "28": 14,
+          "29": 1
+        }
+      },
+      "M": {
+        "events": 15,
+        "model_full": 15,
+        "CE_rest": 15,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 15,
+        "q_opposite": 15,
+        "trajectories": 5,
+        "AA": 5,
+        "AA_event": 5,
+        "all_four": 5,
+        "rest_both": 15,
+        "full_both": 0,
+        "admitted_rest_both": 5,
+        "order": 10,
+        "signed": 15,
+        "heads": 6,
+        "ranks": {
+          "27": 9,
+          "28": 6
+        }
+      }
+    },
+    "step-20": {
+      "primary": {
+        "n": 15,
+        "P": 10,
+        "M": 11,
+        "both": 9,
+        "lost": 1,
+        "new": 2,
+        "neither": 3,
+        "agree": 12
+      },
+      "common_admitted": {
+        "n": 14,
+        "P": 10,
+        "M": 10,
+        "both": 9,
+        "lost": 1,
+        "new": 1,
+        "neither": 3,
+        "agree": 12
+      },
+      "admission": {
+        "n": 15,
+        "P": 15,
+        "M": 14,
+        "both": 14,
+        "lost": 1,
+        "new": 0,
+        "neither": 0,
+        "agree": 14
+      },
+      "order": {
+        "n": 15,
+        "P": 10,
+        "M": 7,
+        "both": 7,
+        "lost": 3,
+        "new": 0,
+        "neither": 5,
+        "agree": 12
+      },
+      "q_event": {
+        "n": 15,
+        "P": 9,
+        "M": 10,
+        "both": 8,
+        "lost": 1,
+        "new": 2,
+        "neither": 4,
+        "agree": 12
+      },
+      "trajectories_both": 9,
+      "same_set": 0,
+      "same_order": 0,
+      "same_rank": 8,
+      "overlap": {
+        "1": 8,
+        "2": 7
+      },
+      "P": {
+        "events": 10,
+        "model_full": 15,
+        "CE_rest": 10,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 9,
+        "q_opposite": 9,
+        "trajectories": 10,
+        "AA": 15,
+        "AA_event": 10,
+        "all_four": 15,
+        "rest_both": 10,
+        "full_both": 5,
+        "admitted_rest_both": 10,
+        "order": 10,
+        "signed": 15,
+        "heads": 24,
+        "ranks": {
+          "28": 8,
+          "29": 7
+        }
+      },
+      "M": {
+        "events": 11,
+        "model_full": 15,
+        "CE_rest": 11,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 10,
+        "q_opposite": 10,
+        "trajectories": 11,
+        "AA": 14,
+        "AA_event": 10,
+        "all_four": 14,
+        "rest_both": 11,
+        "full_both": 4,
+        "admitted_rest_both": 10,
+        "order": 7,
+        "signed": 15,
+        "heads": 15,
+        "ranks": {
+          "28": 15
+        }
+      }
+    },
+    "step-60": {
+      "primary": {
+        "n": 15,
+        "P": 13,
+        "M": 12,
+        "both": 11,
+        "lost": 2,
+        "new": 1,
+        "neither": 1,
+        "agree": 12
+      },
+      "common_admitted": {
+        "n": 9,
+        "P": 8,
+        "M": 7,
+        "both": 7,
+        "lost": 1,
+        "new": 0,
+        "neither": 1,
+        "agree": 8
+      },
+      "admission": {
+        "n": 15,
+        "P": 10,
+        "M": 9,
+        "both": 9,
+        "lost": 1,
+        "new": 0,
+        "neither": 5,
+        "agree": 14
+      },
+      "order": {
+        "n": 15,
+        "P": 12,
+        "M": 12,
+        "both": 11,
+        "lost": 1,
+        "new": 1,
+        "neither": 2,
+        "agree": 13
+      },
+      "q_event": {
+        "n": 15,
+        "P": 12,
+        "M": 11,
+        "both": 10,
+        "lost": 2,
+        "new": 1,
+        "neither": 2,
+        "agree": 12
+      },
+      "trajectories_both": 11,
+      "same_set": 3,
+      "same_order": 3,
+      "same_rank": 6,
+      "overlap": {
+        "0": 4,
+        "1": 3,
+        "2": 5,
+        "3": 3
+      },
+      "P": {
+        "events": 13,
+        "model_full": 15,
+        "CE_rest": 13,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 12,
+        "q_opposite": 12,
+        "trajectories": 13,
+        "AA": 10,
+        "AA_event": 9,
+        "all_four": 10,
+        "rest_both": 13,
+        "full_both": 1,
+        "admitted_rest_both": 9,
+        "order": 12,
+        "signed": 15,
+        "heads": 26,
+        "ranks": {
+          "28": 10,
+          "29": 4,
+          "30": 1
+        }
+      },
+      "M": {
+        "events": 12,
+        "model_full": 15,
+        "CE_rest": 12,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 11,
+        "q_opposite": 11,
+        "trajectories": 12,
+        "AA": 9,
+        "AA_event": 7,
+        "all_four": 9,
+        "rest_both": 12,
+        "full_both": 3,
+        "admitted_rest_both": 7,
+        "order": 12,
+        "signed": 15,
+        "heads": 12,
+        "ranks": {
+          "26": 1,
+          "27": 4,
+          "28": 9,
+          "29": 1
+        }
+      }
+    },
+    "step-200": {
+      "primary": {
+        "n": 15,
+        "P": 12,
+        "M": 13,
+        "both": 12,
+        "lost": 0,
+        "new": 1,
+        "neither": 2,
+        "agree": 14
+      },
+      "common_admitted": {
+        "n": 2,
+        "P": 0,
+        "M": 1,
+        "both": 0,
+        "lost": 0,
+        "new": 1,
+        "neither": 1,
+        "agree": 1
+      },
+      "admission": {
+        "n": 15,
+        "P": 3,
+        "M": 2,
+        "both": 2,
+        "lost": 1,
+        "new": 0,
+        "neither": 12,
+        "agree": 14
+      },
+      "order": {
+        "n": 15,
+        "P": 9,
+        "M": 10,
+        "both": 9,
+        "lost": 0,
+        "new": 1,
+        "neither": 5,
+        "agree": 14
+      },
+      "q_event": {
+        "n": 15,
+        "P": 12,
+        "M": 13,
+        "both": 12,
+        "lost": 0,
+        "new": 1,
+        "neither": 2,
+        "agree": 14
+      },
+      "trajectories_both": 12,
+      "same_set": 1,
+      "same_order": 1,
+      "same_rank": 3,
+      "overlap": {
+        "0": 2,
+        "1": 4,
+        "2": 8,
+        "3": 1
+      },
+      "P": {
+        "events": 12,
+        "model_full": 15,
+        "CE_rest": 12,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 12,
+        "q_opposite": 12,
+        "trajectories": 12,
+        "AA": 3,
+        "AA_event": 0,
+        "all_four": 3,
+        "rest_both": 12,
+        "full_both": 3,
+        "admitted_rest_both": 0,
+        "order": 9,
+        "signed": 15,
+        "heads": 20,
+        "ranks": {
+          "28": 7,
+          "29": 6,
+          "30": 2
+        }
+      },
+      "M": {
+        "events": 13,
+        "model_full": 15,
+        "CE_rest": 13,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 13,
+        "q_opposite": 13,
+        "trajectories": 13,
+        "AA": 2,
+        "AA_event": 1,
+        "all_four": 2,
+        "rest_both": 13,
+        "full_both": 2,
+        "admitted_rest_both": 1,
+        "order": 10,
+        "signed": 15,
+        "heads": 12,
+        "ranks": {
+          "27": 6,
+          "28": 9
+        }
+      }
+    },
+    "changed": {
+      "primary": {
+        "n": 41,
+        "P": 31,
+        "M": 32,
+        "both": 28,
+        "lost": 3,
+        "new": 4,
+        "neither": 6,
+        "agree": 34
+      },
+      "common_admitted": {
+        "n": 22,
+        "P": 15,
+        "M": 15,
+        "both": 13,
+        "lost": 2,
+        "new": 2,
+        "neither": 5,
+        "agree": 18
+      },
+      "admission": {
+        "n": 41,
+        "P": 25,
+        "M": 22,
+        "both": 22,
+        "lost": 3,
+        "new": 0,
+        "neither": 16,
+        "agree": 38
+      },
+      "order": {
+        "n": 41,
+        "P": 27,
+        "M": 25,
+        "both": 23,
+        "lost": 4,
+        "new": 2,
+        "neither": 12,
+        "agree": 35
+      },
+      "q_event": {
+        "n": 41,
+        "P": 29,
+        "M": 30,
+        "both": 26,
+        "lost": 3,
+        "new": 4,
+        "neither": 8,
+        "agree": 34
+      },
+      "trajectories_both": 12,
+      "same_set": 0,
+      "same_order": 0,
+      "same_rank": 13,
+      "overlap": {
+        "0": 6,
+        "1": 15,
+        "2": 20
+      },
+      "P": {
+        "events": 31,
+        "model_full": 41,
+        "CE_rest": 31,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 29,
+        "q_opposite": 29,
+        "trajectories": 14,
+        "AA": 25,
+        "AA_event": 16,
+        "all_four": 25,
+        "rest_both": 31,
+        "full_both": 9,
+        "admitted_rest_both": 16,
+        "order": 27,
+        "signed": 41,
+        "heads": 66,
+        "ranks": {
+          "28": 21,
+          "29": 17,
+          "30": 3
+        }
+      },
+      "M": {
+        "events": 32,
+        "model_full": 41,
+        "CE_rest": 32,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 30,
+        "q_opposite": 30,
+        "trajectories": 14,
+        "AA": 22,
+        "AA_event": 15,
+        "all_four": 22,
+        "rest_both": 32,
+        "full_both": 9,
+        "admitted_rest_both": 15,
+        "order": 25,
+        "signed": 41,
+        "heads": 35,
+        "ranks": {
+          "26": 1,
+          "27": 10,
+          "28": 29,
+          "29": 1
+        }
+      }
+    },
+    "unchanged": {
+      "primary": {
+        "n": 4,
+        "P": 4,
+        "M": 4,
+        "both": 4,
+        "lost": 0,
+        "new": 0,
+        "neither": 0,
+        "agree": 4
+      },
+      "common_admitted": {
+        "n": 3,
+        "P": 3,
+        "M": 3,
+        "both": 3,
+        "lost": 0,
+        "new": 0,
+        "neither": 0,
+        "agree": 3
+      },
+      "admission": {
+        "n": 4,
+        "P": 3,
+        "M": 3,
+        "both": 3,
+        "lost": 0,
+        "new": 0,
+        "neither": 1,
+        "agree": 4
+      },
+      "order": {
+        "n": 4,
+        "P": 4,
+        "M": 4,
+        "both": 4,
+        "lost": 0,
+        "new": 0,
+        "neither": 0,
+        "agree": 4
+      },
+      "q_event": {
+        "n": 4,
+        "P": 4,
+        "M": 4,
+        "both": 4,
+        "lost": 0,
+        "new": 0,
+        "neither": 0,
+        "agree": 4
+      },
+      "trajectories_both": 4,
+      "same_set": 4,
+      "same_order": 4,
+      "same_rank": 4,
+      "overlap": {
+        "3": 4
+      },
+      "P": {
+        "events": 4,
+        "model_full": 4,
+        "CE_rest": 4,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 4,
+        "q_opposite": 4,
+        "trajectories": 4,
+        "AA": 3,
+        "AA_event": 3,
+        "all_four": 3,
+        "rest_both": 4,
+        "full_both": 0,
+        "admitted_rest_both": 3,
+        "order": 4,
+        "signed": 4,
+        "heads": 4,
+        "ranks": {
+          "28": 4
+        }
+      },
+      "M": {
+        "events": 4,
+        "model_full": 4,
+        "CE_rest": 4,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 4,
+        "q_opposite": 4,
+        "trajectories": 4,
+        "AA": 3,
+        "AA_event": 3,
+        "all_four": 3,
+        "rest_both": 4,
+        "full_both": 0,
+        "admitted_rest_both": 3,
+        "order": 4,
+        "signed": 4,
+        "heads": 4,
+        "ranks": {
+          "28": 4
+        }
+      }
+    },
+    "same-rank": {
+      "primary": {
+        "n": 17,
+        "P": 17,
+        "M": 15,
+        "both": 15,
+        "lost": 2,
+        "new": 0,
+        "neither": 0,
+        "agree": 15
+      },
+      "common_admitted": {
+        "n": 13,
+        "P": 13,
+        "M": 11,
+        "both": 11,
+        "lost": 2,
+        "new": 0,
+        "neither": 0,
+        "agree": 11
+      },
+      "admission": {
+        "n": 17,
+        "P": 13,
+        "M": 13,
+        "both": 13,
+        "lost": 0,
+        "new": 0,
+        "neither": 4,
+        "agree": 17
+      },
+      "order": {
+        "n": 17,
+        "P": 16,
+        "M": 13,
+        "both": 13,
+        "lost": 3,
+        "new": 0,
+        "neither": 1,
+        "agree": 14
+      },
+      "q_event": {
+        "n": 17,
+        "P": 17,
+        "M": 15,
+        "both": 15,
+        "lost": 2,
+        "new": 0,
+        "neither": 0,
+        "agree": 15
+      },
+      "trajectories_both": 12,
+      "same_set": 4,
+      "same_order": 4,
+      "same_rank": 17,
+      "overlap": {
+        "1": 8,
+        "2": 5,
+        "3": 4
+      },
+      "P": {
+        "events": 17,
+        "model_full": 17,
+        "CE_rest": 17,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 17,
+        "q_opposite": 17,
+        "trajectories": 14,
+        "AA": 13,
+        "AA_event": 13,
+        "all_four": 13,
+        "rest_both": 17,
+        "full_both": 0,
+        "admitted_rest_both": 13,
+        "order": 16,
+        "signed": 17,
+        "heads": 28,
+        "ranks": {
+          "28": 16,
+          "29": 1
+        }
+      },
+      "M": {
+        "events": 15,
+        "model_full": 17,
+        "CE_rest": 15,
+        "reverse": 0,
+        "unresolved": 0,
+        "q_event": 15,
+        "q_opposite": 15,
+        "trajectories": 12,
+        "AA": 13,
+        "AA_event": 11,
+        "all_four": 13,
+        "rest_both": 15,
+        "full_both": 2,
+        "admitted_rest_both": 11,
+        "order": 13,
+        "signed": 17,
+        "heads": 18,
+        "ranks": {
+          "28": 16,
+          "29": 1
+        }
+      }
+    }
+  },
+  "qc": {
+    "started": "2026-12-26T21:55:06.810797+00:00",
+    "last_measurement": "2026-12-27T13:29:35.046755+00:00",
+    "measure_seconds": 9942.133457433898,
+    "readback_seconds": 188.21098032500595,
+    "max_allocated": 21599579648,
+    "factor_bytes": 39861983069,
+    "maximum_C_change": 3.835005738528352e-07,
+    "maximum_common_loss_change": 0.0,
+    "reverse_spread": 0.0,
+    "hvp": {
+      "masked_and_base": 315,
+      "power_and_basis": 9180,
+      "reduced": 1249,
+      "models": 180,
+      "block_probes": 9450
+    }
+  },
+  "margin": {
+    "all": {
+      "min": 0.04275269725973729,
+      "median": 0.17379549943797068,
+      "max": 0.41980962770933183,
+      "positive": 45
+    },
+    "resnet18-cars": {
+      "min": 0.13272291146918824,
+      "median": 0.21204440580184847,
+      "max": 0.40267426297990283,
+      "positive": 15
+    },
+    "resnet18-cub": {
+      "min": 0.15521133176179402,
+      "median": 0.1849975545643151,
+      "max": 0.41980962770933183,
+      "positive": 15
+    },
+    "resnet50-cub": {
+      "min": 0.04275269725973729,
+      "median": 0.11080977622800048,
+      "max": 0.13292278432669524,
+      "positive": 15
+    },
+    "step-20": {
+      "min": 0.04275269725973729,
+      "median": 0.1583294423996794,
+      "max": 0.41980962770933183,
+      "positive": 15
+    },
+    "step-60": {
+      "min": 0.09954452279732862,
+      "median": 0.1872385505016647,
+      "max": 0.40267426297990283,
+      "positive": 15
+    },
+    "step-200": {
+      "min": 0.08639200720113915,
+      "median": 0.18543963268531227,
+      "max": 0.3908860687596464,
+      "positive": 15
+    },
+    "changed": {
+      "min": 0.04275269725973729,
+      "median": 0.16472582874121489,
+      "max": 0.41980962770933183,
+      "positive": 41
+    },
+    "unchanged": {
+      "min": 0.1838751293948504,
+      "median": 0.20599935873833336,
+      "max": 0.22208107287934586,
+      "positive": 4
+    },
+    "same-rank": {
+      "min": 0.04275269725973729,
+      "median": 0.1838751293948504,
+      "max": 0.36190452279595087,
+      "positive": 17
+    }
+  }
+}

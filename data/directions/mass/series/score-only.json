@@ -1,0 +1,1847 @@
+{
+  "attempts": [
+    {
+      "pair": [
+        "stem",
+        "stem"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 0,
+          "allocated": 11770945536,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 4
+        },
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 4,
+          "allocated": 11770946048,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 8
+        },
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 8,
+          "allocated": 11770946048,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 12
+        },
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 12,
+          "allocated": 11770946048,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 16
+        },
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 16,
+          "allocated": 11770946048,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 20
+        },
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 20,
+          "allocated": 11770946048,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 24
+        },
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 24,
+          "allocated": 11770946048,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 28
+        },
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 28,
+          "allocated": 11770946048,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 32
+        },
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 32,
+          "allocated": 11770946048,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 36
+        },
+        {
+          "chunk": 1,
+          "dim": 9536,
+          "begin": 36,
+          "allocated": 11770946048,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 40
+        }
+      ],
+      "peak": 7792290816,
+      "chunk": 1,
+      "value": 848.484375,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer1",
+        "layer1"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 40,
+          "allocated": 11771770368,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 44
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 44,
+          "allocated": 11771771392,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 48
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 48,
+          "allocated": 11771771392,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 52
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 52,
+          "allocated": 11771771392,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 56
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 56,
+          "allocated": 11771771392,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 60
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 60,
+          "allocated": 11771771392,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 64
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 64,
+          "allocated": 11771771392,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 68
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 68,
+          "allocated": 11771771392,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 72
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 72,
+          "allocated": 11771771392,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 76
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 76,
+          "allocated": 11771771392,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 80
+        }
+      ],
+      "peak": 7382850560,
+      "chunk": 1,
+      "value": 2233.249267578125,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer2",
+        "layer2"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 80,
+          "allocated": 11776674304,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 100
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 100,
+          "allocated": 11776676352,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 120
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 120,
+          "allocated": 11776676352,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 140
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 140,
+          "allocated": 11776676352,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 160
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 160,
+          "allocated": 11776676352,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 180
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 180,
+          "allocated": 11776676352,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 200
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 200,
+          "allocated": 11776676352,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 220
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 220,
+          "allocated": 11776676352,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 240
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 240,
+          "allocated": 11776676352,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 260
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 260,
+          "allocated": 11776676352,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 280
+        }
+      ],
+      "peak": 5334422016,
+      "chunk": 1,
+      "value": 5177.220703125,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer3",
+        "layer3"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 280,
+          "allocated": 11799300608,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 380
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 380,
+          "allocated": 11799304704,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 480
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 480,
+          "allocated": 11799304704,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 580
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 580,
+          "allocated": 11799304704,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 680
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 680,
+          "allocated": 11799304704,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 780
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 780,
+          "allocated": 11799304704,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 880
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 880,
+          "allocated": 11799304704,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 980
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 980,
+          "allocated": 11799304704,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 1080
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 1080,
+          "allocated": 11799304704,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 1180
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 1180,
+          "allocated": 11799304704,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 1280
+        }
+      ],
+      "peak": 3893769216,
+      "chunk": 1,
+      "value": 27434.369140625,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer4",
+        "layer4"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 1280,
+          "allocated": 11830766080,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 1484
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 1484,
+          "allocated": 11830774272,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 1892
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 1892,
+          "allocated": 11830782464,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 2300
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 2300,
+          "allocated": 11830782464,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 2708
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 2708,
+          "allocated": 11830782464,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3116
+        },
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 3116,
+          "allocated": 11830782464,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3320
+        }
+      ],
+      "peak": 2889168896,
+      "chunk": 2,
+      "value": 43711.03125,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "head",
+        "head"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 409800,
+          "begin": 3320,
+          "allocated": 11772742144,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3328
+        },
+        {
+          "chunk": 9,
+          "dim": 409800,
+          "begin": 3328,
+          "allocated": 11772743168,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3380
+        }
+      ],
+      "peak": 3722240,
+      "chunk": 10,
+      "value": 525.1001586914062,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "stem",
+        "layer1"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3380,
+          "allocated": 11771770368,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3384
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3384,
+          "allocated": 11771770880,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3388
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3388,
+          "allocated": 11771770880,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3392
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3392,
+          "allocated": 11771770880,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3396
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3396,
+          "allocated": 11771770880,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3400
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3400,
+          "allocated": 11771770880,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3404
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3404,
+          "allocated": 11771770880,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3408
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3408,
+          "allocated": 11771770880,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3412
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3412,
+          "allocated": 11771770880,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3416
+        },
+        {
+          "chunk": 1,
+          "dim": 215808,
+          "begin": 3416,
+          "allocated": 11771770880,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3420
+        }
+      ],
+      "peak": 7433453568,
+      "chunk": 1,
+      "value": 550.4755249023438,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "stem",
+        "layer2"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3420,
+          "allocated": 11776674304,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3440
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3440,
+          "allocated": 11776674816,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3460
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3460,
+          "allocated": 11776674816,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3480
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3480,
+          "allocated": 11776674816,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3500
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3500,
+          "allocated": 11776674816,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3520
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3520,
+          "allocated": 11776674816,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3540
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3540,
+          "allocated": 11776674816,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3560
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3560,
+          "allocated": 11776674816,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3580
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3580,
+          "allocated": 11776674816,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3600
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 3600,
+          "allocated": 11776674816,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3620
+        }
+      ],
+      "peak": 5535734272,
+      "chunk": 1,
+      "value": 681.8926391601562,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "stem",
+        "layer3"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 3620,
+          "allocated": 11799300608,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3720
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 3720,
+          "allocated": 11799301120,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 3820
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 3820,
+          "allocated": 11799301120,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 3920
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 3920,
+          "allocated": 11799301120,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 4020
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 4020,
+          "allocated": 11799301120,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 4120
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 4120,
+          "allocated": 11799301120,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 4220
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 4220,
+          "allocated": 11799301120,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 4320
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 4320,
+          "allocated": 11799301120,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 4420
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 4420,
+          "allocated": 11799301120,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 4520
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 4520,
+          "allocated": 11799301120,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 4620
+        }
+      ],
+      "peak": 3967128576,
+      "chunk": 1,
+      "value": 1255.30126953125,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "stem",
+        "layer4"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 4620,
+          "allocated": 11830766080,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 4824
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 4824,
+          "allocated": 11830766592,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 5232
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 5232,
+          "allocated": 11830766592,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 5640
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 5640,
+          "allocated": 11830766592,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 6048
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 6048,
+          "allocated": 11830766592,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 6456
+        },
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 6456,
+          "allocated": 11830766592,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 6660
+        }
+      ],
+      "peak": 2894102016,
+      "chunk": 2,
+      "value": 1597.3358154296875,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "stem",
+        "head"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 409800,
+          "begin": 6660,
+          "allocated": 11772742144,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 6668
+        },
+        {
+          "chunk": 8,
+          "dim": 409800,
+          "begin": 6668,
+          "allocated": 11772742656,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 6716
+        },
+        {
+          "chunk": 1,
+          "dim": 409800,
+          "begin": 6716,
+          "allocated": 11772744192,
+          "reserved": 23842521088,
+          "oom": 0,
+          "end": 6724
+        }
+      ],
+      "peak": 721158144,
+      "chunk": 8,
+      "value": 293.3345947265625,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer1",
+        "layer2"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6724,
+          "allocated": 11776674304,
+          "reserved": 23842521088,
+          "oom": 0,
+          "end": 6744
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6744,
+          "allocated": 11776675328,
+          "reserved": 23244832768,
+          "oom": 0,
+          "end": 6764
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6764,
+          "allocated": 11776675328,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 6784
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6784,
+          "allocated": 11776675328,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 6804
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6804,
+          "allocated": 11776675328,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 6824
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6824,
+          "allocated": 11776675328,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 6844
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6844,
+          "allocated": 11776675328,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 6864
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6864,
+          "allocated": 11776675328,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 6884
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6884,
+          "allocated": 11776675328,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 6904
+        },
+        {
+          "chunk": 1,
+          "dim": 1219584,
+          "begin": 6904,
+          "allocated": 11776675328,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 6924
+        }
+      ],
+      "peak": 5535734272,
+      "chunk": 1,
+      "value": 2350.48388671875,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer1",
+        "layer3"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 6924,
+          "allocated": 11799300608,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 7024
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 7024,
+          "allocated": 11799301632,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 7124
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 7124,
+          "allocated": 11799301632,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 7224
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 7224,
+          "allocated": 11799301632,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 7324
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 7324,
+          "allocated": 11799301632,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 7424
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 7424,
+          "allocated": 11799301632,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 7524
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 7524,
+          "allocated": 11799301632,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 7624
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 7624,
+          "allocated": 11799301632,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 7724
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 7724,
+          "allocated": 11799301632,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 7824
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 7824,
+          "allocated": 11799301632,
+          "reserved": 24029167616,
+          "oom": 0,
+          "end": 7924
+        }
+      ],
+      "peak": 3967128576,
+      "chunk": 1,
+      "value": 3606.962890625,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer1",
+        "layer4"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 7924,
+          "allocated": 11830766080,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 8128
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 8128,
+          "allocated": 11830767104,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 8536
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 8536,
+          "allocated": 11830768128,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 8944
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 8944,
+          "allocated": 11830768128,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 9352
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 9352,
+          "allocated": 11830768128,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 9760
+        },
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 9760,
+          "allocated": 11830768128,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 9964
+        }
+      ],
+      "peak": 2894102016,
+      "chunk": 2,
+      "value": 4334.88134765625,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer1",
+        "head"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 409800,
+          "begin": 9964,
+          "allocated": 11772742144,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 9972
+        },
+        {
+          "chunk": 8,
+          "dim": 409800,
+          "begin": 9972,
+          "allocated": 11772743168,
+          "reserved": 22793945088,
+          "oom": 0,
+          "end": 10020
+        },
+        {
+          "chunk": 1,
+          "dim": 409800,
+          "begin": 10020,
+          "allocated": 11772750336,
+          "reserved": 23842521088,
+          "oom": 0,
+          "end": 10028
+        }
+      ],
+      "peak": 721158144,
+      "chunk": 8,
+      "value": 750.8953857421875,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer2",
+        "layer3"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10028,
+          "allocated": 11799300608,
+          "reserved": 23842521088,
+          "oom": 0,
+          "end": 10128
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10128,
+          "allocated": 11799302656,
+          "reserved": 23244832768,
+          "oom": 0,
+          "end": 10228
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10228,
+          "allocated": 11799302656,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 10328
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10328,
+          "allocated": 11799302656,
+          "reserved": 23244832768,
+          "oom": 0,
+          "end": 10428
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10428,
+          "allocated": 11799302656,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 10528
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10528,
+          "allocated": 11799302656,
+          "reserved": 23244832768,
+          "oom": 0,
+          "end": 10628
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10628,
+          "allocated": 11799302656,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 10728
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10728,
+          "allocated": 11799302656,
+          "reserved": 23244832768,
+          "oom": 0,
+          "end": 10828
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10828,
+          "allocated": 11799302656,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 10928
+        },
+        {
+          "chunk": 1,
+          "dim": 7098368,
+          "begin": 10928,
+          "allocated": 11799302656,
+          "reserved": 23244832768,
+          "oom": 0,
+          "end": 11028
+        }
+      ],
+      "peak": 3967128576,
+      "chunk": 1,
+      "value": 7634.45166015625,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer2",
+        "layer4"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 11028,
+          "allocated": 11830766080,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 11232
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 11232,
+          "allocated": 11830768128,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 11640
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 11640,
+          "allocated": 11830770176,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 12048
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 12048,
+          "allocated": 11830770176,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 12456
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 12456,
+          "allocated": 11830770176,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 12864
+        },
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 12864,
+          "allocated": 11830770176,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 13068
+        }
+      ],
+      "peak": 2894102016,
+      "chunk": 2,
+      "value": 7589.3994140625,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer2",
+        "head"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 409800,
+          "begin": 13068,
+          "allocated": 11772742144,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 13076
+        },
+        {
+          "chunk": 9,
+          "dim": 409800,
+          "begin": 13076,
+          "allocated": 11772744192,
+          "reserved": 22009610240,
+          "oom": 0,
+          "end": 13128
+        }
+      ],
+      "peak": 361496576,
+      "chunk": 10,
+      "value": 1244.1324462890625,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer3",
+        "layer4"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 13128,
+          "allocated": 11830766080,
+          "reserved": 23267901440,
+          "oom": 0,
+          "end": 13332
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 13332,
+          "allocated": 11830770176,
+          "reserved": 22936551424,
+          "oom": 0,
+          "end": 13740
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 13740,
+          "allocated": 11830774272,
+          "reserved": 22936551424,
+          "oom": 0,
+          "end": 14148
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 14148,
+          "allocated": 11830774272,
+          "reserved": 22936551424,
+          "oom": 0,
+          "end": 14556
+        },
+        {
+          "chunk": 2,
+          "dim": 14964736,
+          "begin": 14556,
+          "allocated": 11830774272,
+          "reserved": 22936551424,
+          "oom": 0,
+          "end": 14964
+        },
+        {
+          "chunk": 1,
+          "dim": 14964736,
+          "begin": 14964,
+          "allocated": 11830774272,
+          "reserved": 22936551424,
+          "oom": 0,
+          "end": 15168
+        }
+      ],
+      "peak": 2894102016,
+      "chunk": 2,
+      "value": 21222.802734375,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer3",
+        "head"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 409800,
+          "begin": 15168,
+          "allocated": 11772742144,
+          "reserved": 22936551424,
+          "oom": 0,
+          "end": 15176
+        },
+        {
+          "chunk": 9,
+          "dim": 409800,
+          "begin": 15176,
+          "allocated": 11772746240,
+          "reserved": 22936551424,
+          "oom": 0,
+          "end": 15228
+        }
+      ],
+      "peak": 209776640,
+      "chunk": 10,
+      "value": 3090.102294921875,
+      "drawn": 10,
+      "post_oom": 0
+    },
+    {
+      "pair": [
+        "layer4",
+        "head"
+      ],
+      "requests": [
+        {
+          "chunk": 1,
+          "dim": 409800,
+          "begin": 15228,
+          "allocated": 11772742144,
+          "reserved": 22936551424,
+          "oom": 0,
+          "end": 15236
+        },
+        {
+          "chunk": 9,
+          "dim": 409800,
+          "begin": 15236,
+          "allocated": 11772750336,
+          "reserved": 22936551424,
+          "oom": 0,
+          "end": 15288
+        }
+      ],
+      "peak": 222126080,
+      "chunk": 10,
+      "value": 7583.19384765625,
+      "drawn": 10,
+      "post_oom": 0
+    }
+  ],
+  "key": "resnet50-cub_101_60",
+  "reference": "f9537c4aafdbbbd3cb72a09e43c7d8b8701d30da8c14e87f13a0e13fe8b541ca",
+  "failed": "cd519ec7f64ff938e854bae1651bf19086bdbb5085de013cd302dd76dd0fd8bc",
+  "start": "2026-12-27T11:37:43.294782+00:00",
+  "finish": "2026-12-27T11:39:31.060648+00:00",
+  "cost": {
+    "seconds": 107.76615745387971,
+    "peak_cuda_allocated": 20040449536,
+    "host_peak_kib": 2133068
+  },
+  "oom": 0,
+  "alloc_retries": 0,
+  "gradient": {
+    "loss": {
+      "passed": true,
+      "error_norm": 0.0,
+      "reference_norm": 2.2371129989624023,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    },
+    "gradient": {
+      "passed": true,
+      "error_norm": 1.6860038375027793e-05,
+      "reference_norm": 7.107188828495554,
+      "rtol": 0.0001,
+      "atol": 1e-06
+    }
+  },
+  "geometry": {
+    "diag_frob": {
+      "stem": 29.128755122730528,
+      "layer1": 47.25726682297787,
+      "layer2": 71.95290614787564,
+      "layer3": 165.63323682348602,
+      "layer4": 209.07183275132977,
+      "head": 22.915064012378544
+    },
+    "offdiag_sq": [
+      {
+        "pair": [
+          "stem",
+          "layer1"
+        ],
+        "value": 550.4755249023438
+      },
+      {
+        "pair": [
+          "stem",
+          "layer2"
+        ],
+        "value": 681.8926391601562
+      },
+      {
+        "pair": [
+          "stem",
+          "layer3"
+        ],
+        "value": 1255.30126953125
+      },
+      {
+        "pair": [
+          "stem",
+          "layer4"
+        ],
+        "value": 1597.3358154296875
+      },
+      {
+        "pair": [
+          "stem",
+          "head"
+        ],
+        "value": 293.3345947265625
+      },
+      {
+        "pair": [
+          "layer1",
+          "layer2"
+        ],
+        "value": 2350.48388671875
+      },
+      {
+        "pair": [
+          "layer1",
+          "layer3"
+        ],
+        "value": 3606.962890625
+      },
+      {
+        "pair": [
+          "layer1",
+          "layer4"
+        ],
+        "value": 4334.88134765625
+      },
+      {
+        "pair": [
+          "layer1",
+          "head"
+        ],
+        "value": 750.8953857421875
+      },
+      {
+        "pair": [
+          "layer2",
+          "layer3"
+        ],
+        "value": 7634.45166015625
+      },
+      {
+        "pair": [
+          "layer2",
+          "layer4"
+        ],
+        "value": 7589.3994140625
+      },
+      {
+        "pair": [
+          "layer2",
+          "head"
+        ],
+        "value": 1244.1324462890625
+      },
+      {
+        "pair": [
+          "layer3",
+          "layer4"
+        ],
+        "value": 21222.802734375
+      },
+      {
+        "pair": [
+          "layer3",
+          "head"
+        ],
+        "value": 3090.102294921875
+      },
+      {
+        "pair": [
+          "layer4",
+          "head"
+        ],
+        "value": 7583.19384765625
+      }
+    ],
+    "phi": 0.6147991933419218,
+    "phi_sep": 0.7318445093805485,
+    "margin": 0.11704531603862667,
+    "selected_pairs": [
+      [
+        "layer3",
+        "layer4"
+      ],
+      [
+        "layer2",
+        "layer3"
+      ],
+      [
+        "layer2",
+        "layer4"
+      ]
+    ],
+    "coupling": [
+      {
+        "pair": [
+          "stem",
+          "layer1"
+        ],
+        "value": 0.6323736201648117
+      },
+      {
+        "pair": [
+          "stem",
+          "layer2"
+        ],
+        "value": 0.5703912689739297
+      },
+      {
+        "pair": [
+          "stem",
+          "layer3"
+        ],
+        "value": 0.5100811532170547
+      },
+      {
+        "pair": [
+          "stem",
+          "layer4"
+        ],
+        "value": 0.5121408162363342
+      },
+      {
+        "pair": [
+          "stem",
+          "head"
+        ],
+        "value": 0.6629185058454357
+      },
+      {
+        "pair": [
+          "layer1",
+          "layer2"
+        ],
+        "value": 0.8314194294086616
+      },
+      {
+        "pair": [
+          "layer1",
+          "layer3"
+        ],
+        "value": 0.6788327594618153
+      },
+      {
+        "pair": [
+          "layer1",
+          "layer4"
+        ],
+        "value": 0.6623789831366889
+      },
+      {
+        "pair": [
+          "layer1",
+          "head"
+        ],
+        "value": 0.8327121095696545
+      },
+      {
+        "pair": [
+          "layer2",
+          "layer3"
+        ],
+        "value": 0.8003703847015179
+      },
+      {
+        "pair": [
+          "layer2",
+          "layer4"
+        ],
+        "value": 0.7102835747198826
+      },
+      {
+        "pair": [
+          "layer2",
+          "head"
+        ],
+        "value": 0.8686575546099943
+      },
+      {
+        "pair": [
+          "layer3",
+          "layer4"
+        ],
+        "value": 0.782852352540551
+      },
+      {
+        "pair": [
+          "layer3",
+          "head"
+        ],
+        "value": 0.9023024703942113
+      },
+      {
+        "pair": [
+          "layer4",
+          "head"
+        ],
+        "value": 1.258107578414198
+      }
+    ],
+    "residual_norms": {
+      "full": 65.946533203125,
+      "rest": 18.517807006835938,
+      "off": 51.81886291503906
+    }
+  }
+}

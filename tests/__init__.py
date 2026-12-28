@@ -1,1 +1,1 @@
-"""Synthetic regression tests for the scientific package."""
+"""Tests for the scientific package."""

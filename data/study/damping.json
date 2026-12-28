@@ -1,0 +1,16 @@
+{
+  "source": "Laboratory log, 15 September 2026; summary only. Individual step records were not retained.",
+  "method": "K-FAC",
+  "network": "ResNet-50",
+  "dataset": "Stanford Cars",
+  "seed": 42,
+  "batch_size": 64,
+  "steps": 30,
+  "learning_rate": 1,
+  "fisher": "Monte Carlo",
+  "trials": [
+    {"damping": 0.1, "positive_model_fraction": 0.67, "recorded_ratios": []},
+    {"damping": 1, "positive_model_fraction": 0, "recorded_ratios": [1.01, 1.22, 1.92]},
+    {"damping": 10, "positive_model_fraction": 1, "recorded_ratios": []}
+  ]
+}

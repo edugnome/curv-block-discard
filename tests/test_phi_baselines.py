@@ -1,4 +1,4 @@
-"""Phi's null models: what Phi would be with no structure at all."""
+"""Block-size, diagonal-profile and rank-one references for the off-block fraction."""
 
 from __future__ import annotations
 
@@ -6,73 +6,71 @@ import pytest
 import torch
 import torch.nn as nn
 
-from experiments.phi import measure_phi
-from hessian.phi_baselines import n_eff, phi_null, phi_rank1, phi_sep
+from off_block_hessian.experiments.phi import measure_phi
+from off_block_hessian.hessian import n_eff, phi_null, phi_rank1, phi_sep
+from off_block_hessian.hessian.phi_baselines import n_eff_squared_norms
 
 
 def test_equal_blocks_give_one_minus_inverse_nb() -> None:
-    # n_b equal groups: phi_null = 1 - 1/n_b, the ceiling of phi_rank1 (Cauchy-Schwarz),
-    # not of Phi, which the partition does not bound.
+    """For n equal groups the diagonal blocks contain a fraction 1/n of all entries."""
     assert phi_null([1] * 6) == pytest.approx(1.0 - 1.0 / 6)
     assert phi_null([7] * 4) == pytest.approx(1.0 - 1.0 / 4)
 
 
 def test_a_single_block_discards_nothing() -> None:
+    """A single block covers the whole matrix."""
     assert phi_null([10]) == pytest.approx(0.0)
 
 
 def test_empty_and_nonpositive_groups_are_rejected() -> None:
+    """Each partition must contain at least one group, all of positive size."""
     with pytest.raises(ValueError):
         phi_null([])
     with pytest.raises(ValueError):
         phi_null([0, 5])
 
 
-def test_resnet18_null_matches_the_reported_value() -> None:
-    # Measured group sizes of SegmentedResNet18(num_classes=100).get_param_groups()
-    # (stem, layer1, layer2, layer3, layer4, head) - built the way
-    # runner_exp8._build_model does for arch="resnet18" on CIFAR-100.
-    sizes = [9_536, 147_968, 525_568, 2_099_712, 8_393_728, 51_300]
-    assert phi_null(sizes) == pytest.approx(0.404, abs=0.001)
+def test_unequal_blocks_match_direct_entry_count() -> None:
+    """Count cross-group entries in an explicit mask for an uneven partition."""
+    sizes = [1, 3, 7, 2]
+    groups = torch.arange(len(sizes)).repeat_interleave(torch.tensor(sizes))
+    off_block = groups[:, None] != groups[None, :]
+    assert phi_null(sizes) == pytest.approx(off_block.double().mean().item())
 
 
 def test_phi_sep_of_equal_masses_gives_one_minus_inverse_nb() -> None:
-    # Equal diagonal norms give a_v all equal too, so phi_sep collapses to the same
-    # 1 - 1/n_b ceiling as phi_null's equal-groups case, whatever the common mass is.
+    """Equal norms give the same bound at any scale, including named profiles."""
     assert phi_sep([3.0] * 6) == pytest.approx(1.0 - 1.0 / 6)
     assert phi_sep({"a": 0.5, "b": 0.5, "c": 0.5, "d": 0.5}) == pytest.approx(0.75)
 
 
 def test_phi_sep_matches_phi_null_when_a_is_proportional_to_p() -> None:
-    # phi_null is phi_sep's special case at a proportional to p (module docstring):
-    # phi_sep takes a_v = block_norms_v directly, so passing the sizes themselves makes
-    # a_v equal the sizes exactly, and both sides then evaluate the same formula
-    # 1 - sum(x^2) / sum(x)^2 on the same x - literally, not just approximately.
-    for sizes in ([1, 2, 3, 5, 8, 13], [9_536, 147_968, 525_568, 2_099_712, 8_393_728]):
-        block_norms = [float(p) for p in sizes]
+    """The two references agree when diagonal norms scale with group size."""
+    sizes = [1, 2, 3, 5, 8, 13]
+    for scale in (0.25, 1.0, 3.0):
+        block_norms = [scale * p for p in sizes]
         assert phi_sep(block_norms) == pytest.approx(phi_null(sizes))
 
 
 def test_phi_sep_exact_on_a_rank1_matrix() -> None:
-    # H = u u^T: ||H_vw||_F = ||u_v|| ||u_w|| exactly (a rank-1 outer product), so the
-    # off-diagonal blocks are separable (||H_vw||_F = sqrt(a_v a_w), a_v = ||H_vv||_F)
-    # and Phi = phi_sep(a) holds exactly, not just approximately (module docstring).
+    """A rank-one outer product attains the diagonal-profile bound."""
     torch.manual_seed(0)
     u = torch.randn(10, dtype=torch.float64)
     H = torch.outer(u, u)
     sizes = [3, 3, 4]
-    starts = [0, 3, 6]
-    # ||H_vv||_F = ||u_v||^2 exactly (a rank-1 outer product), the plain block norm
-    # phi_sep takes.
+
+    starts = [sum(sizes[:i]) for i in range(len(sizes))]
     block_norms = [
         float(H[s : s + n, s : s + n].norm())
         for s, n in zip(starts, sizes, strict=True)
     ]
+
     phi_direct = 1.0 - sum(a**2 for a in block_norms) / float(H.norm() ** 2)
     assert phi_sep(block_norms) == pytest.approx(phi_direct, abs=1e-12)
 
 
 def test_phi_sep_empty_and_negative_are_rejected() -> None:
+    """Require a non-empty profile of non-negative norms."""
     with pytest.raises(ValueError):
         phi_sep([])
     with pytest.raises(ValueError):
@@ -80,11 +78,51 @@ def test_phi_sep_empty_and_negative_are_rejected() -> None:
 
 
 def test_n_eff_of_one_dominant_block_and_of_equal_blocks() -> None:
+    """Concentration in one group and uniform mass give the two limiting counts."""
     assert n_eff([10.0, 0.0, 0.0, 0.0]) == pytest.approx(1.0)
     assert n_eff([2.0] * 5) == pytest.approx(5.0)
 
 
+@pytest.mark.parametrize("scale", [1e-180, 1.0, 1e180])
+def test_effective_count_matches_both_profile_references(scale: float) -> None:
+    """An uneven profile and proportional group sizes give the same effective count."""
+    sizes = [1, 2, 4]
+    norms = {str(i): scale * p for i, p in enumerate(sizes)}
+
+    weights = torch.tensor(sizes, dtype=torch.float64)
+    shares = weights / weights.sum()
+    count = 1.0 / shares.square().sum().item()
+    assert n_eff(norms) == pytest.approx(count)
+    assert n_eff(sizes) == pytest.approx(count)
+
+    assert phi_sep(norms) == pytest.approx(1.0 - 1.0 / count)
+    assert phi_null(sizes) == pytest.approx(1.0 - 1.0 / count)
+
+
+def test_effective_count_of_squared_norms_uses_diagonal_mass() -> None:
+    """Squared diagonal-block shares count groups by their share of ||D||²."""
+    norms = torch.tensor([1.0, 3.0, 2.0], dtype=torch.float64)
+    mass = norms.square() / norms.square().sum()
+    expected = 1.0 / mass.square().sum().item()
+
+    assert n_eff_squared_norms(norms.tolist()) == pytest.approx(expected)
+    assert n_eff_squared_norms(norms.tolist()) != pytest.approx(n_eff(norms.tolist()))
+
+
+@pytest.mark.parametrize("values", [[0.0, 0.0], [1.0, float("nan")], [float("inf")]])
+def test_profile_requires_positive_finite_mass(values: list[float]) -> None:
+    """Reject invalid total mass when computing the reference fraction or effective count."""
+    with pytest.raises(ValueError):
+        n_eff(values)
+
+    with pytest.raises(ValueError):
+        phi_sep(values)
+    with pytest.raises(ValueError):
+        n_eff_squared_norms(values)
+
+
 def test_n_eff_empty_and_negative_are_rejected() -> None:
+    """Effective block counts require a non-empty profile of non-negative norms."""
     with pytest.raises(ValueError):
         n_eff([])
     with pytest.raises(ValueError):
@@ -92,34 +130,33 @@ def test_n_eff_empty_and_negative_are_rejected() -> None:
 
 
 def test_rank1_phi_of_an_evenly_spread_vector() -> None:
+    """Equal vector mass in two groups leaves half the squared norm off block."""
     u = torch.tensor([1.0, 1.0, 1.0, 1.0])
     assert phi_rank1(u, [2, 2]) == pytest.approx(0.5)
 
 
 def test_rank1_phi_of_a_vector_inside_one_group() -> None:
+    """A direction supported on a single group has zero off-block mass."""
     u = torch.tensor([3.0, 4.0, 0.0, 0.0])
     assert phi_rank1(u, [2, 2]) == pytest.approx(0.0)
 
 
 class _RankOneHessianModel(nn.Module):
-    """L(theta) = 0.5 (a^T theta)^2 over two parameter groups: H = a a^T exactly.
-
-    Each block is a bias-free ``Linear(d_i, 1)``, so ``pred = w1. x1 + w2. x2 =
-    theta. x`` is linear in theta; ``0.5 * pred^2`` (target 0) then has second
-    derivative ``x x^T`` in theta - constant, not merely dominant - whatever ``x`` is
-    fed at measurement time.
-    """
+    """A linear predictor with two parameter groups and a rank-one squared-loss Hessian."""
 
     def __init__(self, d1: int, d2: int) -> None:
+        """Allocate separate bias-free weights for each set of features."""
         super().__init__()
         self.block1 = nn.Linear(d1, 1, bias=False)
         self.block2 = nn.Linear(d2, 1, bias=False)
         self._d1 = d1
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """Sum the contributions of the two feature blocks."""
         return self.block1(x[:, : self._d1]) + self.block2(x[:, self._d1 :])
 
     def get_param_groups(self) -> dict[str, list[nn.Parameter]]:
+        """Preserve the order of the input slices in the parameter vector."""
         return {
             "block1": list(self.block1.parameters()),
             "block2": list(self.block2.parameters()),
@@ -127,20 +164,17 @@ class _RankOneHessianModel(nn.Module):
 
 
 class _HalfSquaredLoss(nn.Module):
-    """0.5 (pred - target)^2 summed: with target 0, exactly the rank-1 model's L(theta)."""
+    """The half squared error has unit curvature in prediction space."""
 
     def forward(self, pred: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+        """Return half the sum of squared errors over the batch."""
         return 0.5 * (pred - target).pow(2).sum()
 
 
 def test_rank1_phi_matches_the_estimator_on_a_rank_one_hessian() -> None:
-    # H = a a^T exactly (see _RankOneHessianModel), so the block estimator's `phi`
-    # (Hutchinson, finite n_probes) and `phi_rank1` (closed form on the Lanczos-recovered
-    # top eigenvector, exact here since H has one nonzero eigenvalue) both target the
-    # same number. Measured over 10 seeds at n_probes=20000 the gap is 0.0001-0.0044;
-    # 0.02 keeps an order of magnitude of margin while staying tighter than this
-    # estimator's own Phi-vs-exact tolerance elsewhere (test_param_space, abs<0.04).
+    """Compare a block estimate with the formula for the recovered eigendirection."""
     torch.manual_seed(0)
+
     d1, d2 = 3, 5
     model = _RankOneHessianModel(d1, d2)
     model.eval()
@@ -152,8 +186,10 @@ def test_rank1_phi_matches_the_estimator_on_a_rank_one_hessian() -> None:
 
 
 def test_with_rank1_false_leaves_the_report_unchanged() -> None:
+    """Disabling the optional eigenvector calculation preserves the default block report."""
     d1, d2 = 3, 5
     model = _RankOneHessianModel(d1, d2)
+
     model.eval()
     x = torch.randn(1, d1 + d2)
     y = torch.zeros(1, 1)
@@ -163,29 +199,27 @@ def test_with_rank1_false_leaves_the_report_unchanged() -> None:
     baseline = measure_phi(model, x, y, loss_fn, n_probes=50)
     torch.manual_seed(3)
     explicit = measure_phi(model, x, y, loss_fn, n_probes=50, with_rank1=False)
+
     assert explicit == baseline
     assert "phi_rank1" not in explicit
 
 
 def test_generator_passthrough_is_independent_of_the_global_rng_position() -> None:
-    # Two calls seeded identically through their own generator must agree even when
-    # the ambient global RNG (torch.manual_seed) sits at a different position - the
-    # property a probe-count sweep needs to isolate n_probes as the only variable.
+    """An explicit generator isolates the estimate from other random draws."""
     d1, d2 = 3, 5
     model = _RankOneHessianModel(d1, d2)
+
     model.eval()
     x = torch.randn(1, d1 + d2)
     y = torch.zeros(1, 1)
     loss_fn = _HalfSquaredLoss()
 
     torch.manual_seed(1)
-    gen1 = torch.Generator()
-    gen1.manual_seed(123)
+    gen1 = torch.Generator().manual_seed(123)
     out1 = measure_phi(model, x, y, loss_fn, n_probes=20, generator=gen1)
 
-    torch.manual_seed(999)  # a different global RNG position
-    gen2 = torch.Generator()
-    gen2.manual_seed(123)
+    torch.manual_seed(999)
+    gen2 = torch.Generator().manual_seed(123)
     out2 = measure_phi(model, x, y, loss_fn, n_probes=20, generator=gen2)
 
     assert out1 == out2

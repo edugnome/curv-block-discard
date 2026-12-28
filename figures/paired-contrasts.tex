@@ -1,0 +1,28 @@
+\input{preamble}
+\newcommand{\controlpoints}[2]{%
+  \addplot[only marks,black,mark=o,mark size=1.8pt] table[x=#1,y=#2]{data/controls-resnet50-cars.dat};
+  \addplot[only marks,black,mark=square*,mark size=1.7pt] table[x=#1,y=#2]{data/controls-resnet50-cub.dat};
+  \addplot[only marks,black,mark=triangle,mark size=2.5pt] table[x=#1,y=#2]{data/controls-resnet18-cars.dat};
+  \addplot[only marks,black,mark=diamond*,mark size=2.2pt] table[x=#1,y=#2]{data/controls-resnet18-cub.dat};}
+\begin{document}
+\begin{preview}
+\begin{tabular}{@{}c@{}}
+\begin{tikzpicture}
+  \begin{groupplot}[group style={group size=2 by 1,horizontal sep=17mm},
+    width=62mm,height=43mm,scale only axis,xmin=-4.3,xmax=4.5,
+    xtick={-3.6895,-.88137,0,.88137,3.91242},xticklabels={\(-.4\),\(-.02\),0,.02,.5}]
+    \nextgroupplot[title={(a)},xlabel={\(\Delta_A(r)\)},ylabel={\(\Delta_A(R)\)},ymin=-4.1,ymax=6.2,
+      ytick={-3.6895,-.88137,0,.88137,3.91242,5.70379},yticklabels={\(-.4\),\(-.02\),0,.02,.5,3}]
+    \draw[dotted] (axis cs:-4.3,0)--(axis cs:4.5,0) (axis cs:0,-4.1)--(axis cs:0,6.2);
+    \controlpoints{r}{R}
+    \nextgroupplot[title={(b)},xlabel={\(\Delta_A(F)\)},ylabel={\(D_A\)},ymin=-4.15,ymax=3.8,
+      ytick={-3.6895,-.88137,0,.88137,2.31244},yticklabels={\(-.4\),\(-.02\),0,.02,.1}]
+    \draw[dotted] (axis cs:-4.3,0)--(axis cs:4.5,0) (axis cs:0,-4.15)--(axis cs:0,3.8);
+    \controlpoints{F}{D}
+  \end{groupplot}
+\end{tikzpicture}\\[2pt]
+\small \(\circ\) ResNet-50/Cars \quad \(\blacksquare\) ResNet-50/CUB \quad
+\(\triangle\) ResNet-18/Cars \quad \(\blacklozenge\) ResNet-18/CUB
+\end{tabular}
+\end{preview}
+\end{document}

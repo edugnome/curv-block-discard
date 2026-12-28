@@ -1,0 +1,1633 @@
+{
+  "freeze": "53969836e96df858e494a57afed3386ec82fd424343ae79fd8d0c37c8056426a",
+  "records": [
+    {
+      "key": "resnet50-cars_101_20",
+      "data": "e0f03dab70567857ecbb0ff39079392c55c51ec017978184a5cc1bf17320ae9d",
+      "reduced": "d6e3ed38667d0322d0663db5070f286a03afe9370f48de78bc32db5b5b7ee7ad",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_101_60",
+      "data": "d74ea0c8bf8c6fd69447cc69a395de26eefda17d096c73889e35cd8e8fd1012c",
+      "reduced": "2664a93cf69194b64d4cc4b22a7904b2831963652f4e2f6a1cbd11ca305c4744",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_101_200",
+      "data": "908aae1d7b97366ef47f11d5e676a8061d24dfa7da89084aa02d524834326080",
+      "reduced": "788b58ba278095576ceee265406da8121cb9293ffa0ca09826d88e8372942fb6",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_102_20",
+      "data": "a7ee2c38dd2d70e161857588598815d36a8265f402e8bd71684c097c73d78bb3",
+      "reduced": "d590db2c295c33d8b5e1cd4c13e9513a2de100e18f4ac88866c1de309ac96888",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_102_60",
+      "data": "bdfcb927a91f11d420244a5c8ce49d5d120ad68de2ddb2b3ccabecea282ba542",
+      "reduced": "9fc4a28ffd0753fd8dfa9643efb782071421d2b92e73b4bb37294b71217c155b",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_102_200",
+      "data": "4a6db884dd6844f087e812427190b448c9c446a6cc94d2facfee5db95ba2e427",
+      "reduced": "da0c433706edc250ddf8e859a0aeff2ec9bbdfcb1d78259f9a0e848a78cd7b1b",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_103_20",
+      "data": "72aa1a92abfad629e0af7c2e348d08a6e60dff6d919fe7c67f49891437cbe1f7",
+      "reduced": "96a780b792cdc0a09a5405c8da86d79ccba6efa4917978e4a62441b5894c3e0e",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_103_60",
+      "data": "db0e2a5a6530ca9c7d72aedcee8f95e9f82b66d9baee1fde88fd06d1de0310f4",
+      "reduced": "2b81a091777c5a80408d5581e2a5ff51499466d2a0f0d7b8894927226b0fc188",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_103_200",
+      "data": "6992a50538f98e64ea2834bd8054c0421e476f687927459688effca5309ff2e4",
+      "reduced": "86923c6f8b47832efec0f3938e9886f267a1770d8c78997f7a28341642b52317",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_104_20",
+      "data": "b2460428b68602fbc1bcbfd9bc432bf19bde5e676afe83e612266a8e7b500dd1",
+      "reduced": "f4c2ae9d9d8373ebb90ad9dc39b378ddcdad27829bb534d4684e749985ce0abb",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_104_60",
+      "data": "8779d0c907d0c4031babbdd8b051ddf21dee757b0f351b27ac49f3fdedd59ec1",
+      "reduced": "8abcdb128ecae17ea8f79a3009ff5fd67a29611aab00311350d4e09805daecf1",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_104_200",
+      "data": "fde08dda77b93621771457db60797825b638aa394175610014df370053eba711",
+      "reduced": "29ba96a6da8d337c1e44a89f738fcb85cc1ebf4b6bc60461bd8085db57f40a13",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_105_20",
+      "data": "54f39d87d3f4cf189fa1d7c180ec5af0a2fe7554061188b099c38c004ed3abd4",
+      "reduced": "1a02a8a948fb921a68f5064c62fe2150ef9ca8baa149329968271c71c6604e80",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_105_60",
+      "data": "8382dbe1c7dd7d907a392f2ab52cf8552e2522370ac479b83fd43e0195193411",
+      "reduced": "a2c4fa38dd12668feafa3016b657305ae20d5d6717d1cfb71dc083edad5f74cd",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cars_105_200",
+      "data": "cbd3827709f925c9311259ba2d1451b3839079da2d2302df0a74f19a0d5afd81",
+      "reduced": "77a175b28322900ae016d75073cab71047ac69b03083a281986163386032355f",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_101_20",
+      "data": "2372e2a558d614b6aafe336dfaaf7b5be0583e41244314453ff6128a07b88b10",
+      "reduced": "2918ed5a08d274884f43441805cb43387a56447ddc9699011373c3d4e0176d39",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_101_60",
+      "data": "6e6b9edf167ea12575ac1efc04bfe36312134dd24be3c7cd2dee584040dfb201",
+      "reduced": "046bb60339af5eb6b340232543ebd2c0d21ffb28d1a5e450c186d19ff804987f",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_101_200",
+      "data": "58d9fd42d7d835aca7fdc0bab82dde3cf6d5b82635b8e11a60293af3db03fc20",
+      "reduced": "604d26ed3a0af8823874c709fbb0de0b057a825800026001666a1fdb5b27f567",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_102_20",
+      "data": "ac9b229c01e18a437babb16aa409ddd29f473551aa6cdf7226a4f83a58dd19c7",
+      "reduced": "8f2af16710a854f455cedecbe25d68373504b18ab59deac03f1ec1f928622f6a",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_102_60",
+      "data": "ad93d4c2b014a3edc398de7929d34a9c02d4f03bd0129d6107cc3858cd1ce653",
+      "reduced": "48d4bd81b6a5a694e5479712f7813984c4407ef7a086fe4fb563b616b204fcdc",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_102_200",
+      "data": "878822f9ffca12a946a425ca11dfb4d4c8a8ea97961acee6d63ecd04de7e95b4",
+      "reduced": "f3e85c4b6eaf3128c87ca7c9d5cd92336da55636eac2d389ba70ee69e94ed018",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_103_20",
+      "data": "9843dc89401c46276d34cb29455d01b2249cf66166558d04729d635cb2187606",
+      "reduced": "890c55fabc07fd62a0d59ed8bb77a1cc8a369424ca73ff78cedab59e71a24630",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_103_60",
+      "data": "45b5ceb63e68e71a617b0e284d5fca6a2b14b0a1f4bf2c90815c1a740b0e00e5",
+      "reduced": "7c1c81c85b58db57aa3ce3dd581f1f18497991be93959bf84cfc0f6b34403868",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_103_200",
+      "data": "d6f48cc9e415a5690bc65f38ebfcd0fa4c31abee658becdff04a76cd3b5e62ec",
+      "reduced": "15c9f2e762cda0f090fcbbaf847058fd1024657ab2018b439d1dfa8183f7db61",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_104_20",
+      "data": "6d4d83578d7832eaffcae7cc4f5ba41ebbfd69ca434147d04e560d86d7e1a764",
+      "reduced": "e079a2ba9ef6893270924bc7c0dc5670a88a37e45b73857a676f1e68eed81508",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_104_60",
+      "data": "76ca8be28c3f27a1740a2d7c7e46fd64e78d03313f0283455c47f4e5fcc90ccd",
+      "reduced": "5e5e55746b96f40bf3182cc2da7bc5203d2ece008ab047c90f76306239700212",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_104_200",
+      "data": "d3b764c3390822dbbb1b04047663df29c1d8092f2dc6fd2d3a48d319c38985f4",
+      "reduced": "54b79350ba78748fc3746e8a745b27f1f7fa98b6ea4042acb3ac7a86ff4476c7",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_105_20",
+      "data": "1407de194c9a034dfd08f12a687fd98d6e9e7dc0c676eb5bc9fc37249140dda2",
+      "reduced": "d929985f406de149f60ea3dd3a1fac613a82cf5e7cec977fcf0ee3210b5c5f93",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_105_60",
+      "data": "9604977715e29b95ab40e5f58993561a2dba57b97ca2725d7d3e1fced5b14649",
+      "reduced": "2ddcaf508fb1e3f296238f25dbcd2f40bcfc2deac6af3fbc62079305501e638d",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cars_105_200",
+      "data": "dd5a0f755eb96219da5069969672947316f2483b95bba551e265e70e49a2fa55",
+      "reduced": "1094d4fa44cd1f1067b8a79efbba5ab74b7e4f47e20a855b49ff2271baf6c4f6",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_101_20",
+      "data": "10c7ab80b2f7b8038b01db7eafdff0f0533d8b713c910e08f9ae297fa6203d38",
+      "reduced": "0aa02bc7952c4ec73a5f41426bdd5433142706a559af12891130681eb8150282",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_101_60",
+      "data": "0d59baf281d040f1cbe6be417388dee9e3c19da624da25eff48f0ba8370ecfd5",
+      "reduced": "632f0e59ea193df9cc25b0a40a2872f51bcb3584552a148daa71b2bfa9611dc8",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_101_200",
+      "data": "3c99a561c1d046cb9f778185003874c306d5a0928075b7dd5cc3553b0dcb4bd0",
+      "reduced": "81b139c51d95f5da3cfdd44b2512e2ee767adb19122ee09bc13ce162e9a7745c",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_102_20",
+      "data": "fc68d078979749580f6107b0b445f9d1d80086bc1def6ad088e9e81c772937d1",
+      "reduced": "b51bb7c9ac326a7041799d684bb8e56d13ba7c66a33c1afac64cbec4b7b5e240",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_102_60",
+      "data": "1f112dab35d8e8829257f43c289b5285aa143978e1991517d3a9d0c92ed4bc6a",
+      "reduced": "68a1a43dac00dbb9f231d5b0042512b0b88a5171a464610964f5e7329368b1fd",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_102_200",
+      "data": "2143999781dbe593106386597535dc1a5f1497a2a27f53934d586e9f9271fa9b",
+      "reduced": "03f5cfe5049023b4322496bdc59aa51b3616c6254959913b3df5c6190ad0bb19",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_103_20",
+      "data": "88d47a9755b63f8e0ebe0b627c5f89a9ce6a3126df3fe604c63473b430caa51c",
+      "reduced": "d15bab319d38a574a68d8ceb92f4543cb85015cde537b3f7dadbfa736f130db8",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_103_60",
+      "data": "976c759c91735f6ba80197ad14bdf05da75942faa918ce22da6d320b91b280f2",
+      "reduced": "ccfc457260896d16b176480ce67f0703963847fe3edc8e936aa5be196aed5071",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_103_200",
+      "data": "e537ab15bb08b97989db068825df386a21c73b32d610f5f0229caad6e1e87646",
+      "reduced": "731c82f8cd472f87388de401982f9d148ab8422764c412e6ad9da51738cd3e73",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_104_20",
+      "data": "cc46f51117cc0b982dc59961462e53da6693dece8b0f42c967ee39ebd90837b6",
+      "reduced": "7e3723f9cf9e788c35fcdda915033a76064760cb49178d66a9af542aac32b681",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_104_60",
+      "data": "30c1d0d9ea7f1717be155f6d901fdb0b3a1811b8c8490f1906166c717a0c9935",
+      "reduced": "08bb0b13bf5d25f34ad900a3992c492ceb048d1d09abe943856830696ed0a40d",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_104_200",
+      "data": "e695bda45ebf9dd115b7cb6ed0aebffb8f0d1c34d565fb5b34ebb63899aa1f08",
+      "reduced": "e283104ef4481026e691dbe07f5eb17f53a7903bd7abce5fceb1f40c55740d27",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_105_20",
+      "data": "d718c680bad238228e816c94df0df969f2c88a0f238e9b6f821f36778c2ab4f9",
+      "reduced": "04e2a1b9bd8695977f6e86bf21ce6491823e08001163cb774d95850706a052aa",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_105_60",
+      "data": "d06c149b721479e59f8dfe5c6336975d8ebf9ef324a0df1a71891422765f132d",
+      "reduced": "5f2acc1a3a8ef08eca01191a1a76296b1fa0d875f38b88749571e4a2d40b189c",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet18-cub_105_200",
+      "data": "1aff0b5923f22d73ec15e3164735bf0640364cc830680e2d2ae82ebfe66847ef",
+      "reduced": "972b9b5cbbf90ab4fd2760f77b027a9b77fa03e2c867807248d3f2d8931ec88c",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_101_20",
+      "data": "f1317b1dfee04a4b5315b08371059a1608c2da4587fcc3e0fa6ae92d735a16ec",
+      "reduced": "4e91914b62992fc2ad3a3b5d17d39e46b71ff3b8c8798a43164ef5749898b5be",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_101_60",
+      "data": "556d31b75a1451ca02b8cc076c799bde7083c4ae9405c64ba432a9f42f8de59b",
+      "reduced": "0fd2f18161a4bf60df767d56fd999f35d1e385b17a6ea38a83475a2fcb320de0",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_101_200",
+      "data": "1d12bec7ba45f309defe152e9a6334508259080de16c76f7fc70d3fe1ecec90f",
+      "reduced": "ceb9eca5cf23bc3ee8c7c55d571736fb0fc217f595a73e2fa499fcd99a10199f",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_102_20",
+      "data": "bf7ec2ea7365f75a320cc7fb104a4638247165b7e7fa2b124930eada86b4477f",
+      "reduced": "f148618f223c022b00b13a3368a3043794f04e7b321eb63158b9b4e1078cb94b",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_102_60",
+      "data": "d7662fb1e14eea23bb85e1af0db36fd593f0a857d3c124e88de01910ed51eca0",
+      "reduced": "d33f3a06cb7a06b44b5cf3db1fcd349a0ec4d1ef453a7a386d7cfd956ab42529",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_102_200",
+      "data": "42de13bad57b958db7410c96dedbd05057796ed90dbb00e249259ba42a049cf3",
+      "reduced": "40dec9ee712aec74ce98a86f37818d5652ca27e9dd0581983f133375b7bdd2bf",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_103_20",
+      "data": "9f3eff9840884da1ff50be56ced5b694b643edafae81ebb873d877a32cd496ef",
+      "reduced": "9ff91697be6a377a323de278cf31b24e29544baa32e9543232b545425f4a4b32",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_103_60",
+      "data": "9f66ae2e69f5121efac59174d312e9ec374777cedaa84e0b364ba9641c8e3be1",
+      "reduced": "c7219f668247b90e454bdabb47d51c75ae81eeabcc267141d0d9a8e2265093fc",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_103_200",
+      "data": "a38472b4b34600d3e95621201548263de73d0883b05ca4a48e7a4b5c6d47cd92",
+      "reduced": "8d19ef7f4b50a73044a9a41b074909f6d6866ca36eb86f9c3ab408d7d9221e4f",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_104_20",
+      "data": "2f531a21760c72997cc652a6dcdc687a4eeb1f98131a05f7315bf4b46f5823fd",
+      "reduced": "a5b1817cbfad05b100d39d1a190778debc11d34688e656ae48607d05793901d7",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_104_60",
+      "data": "a5696aa0bd6ae1958b0e805dbda416e45e77eb8c241341a804afa3d318ccdd22",
+      "reduced": "949020f06f6ec8083aed2b77665b932d4f1cfb036d71b239440f28c7f8e5005a",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_104_200",
+      "data": "af45623bddfb1cba26c8cb4bd7c2944b930f55fb7a10be0e4dd58fd88107552b",
+      "reduced": "5330b2b85f9d8a0c1d7ac553e1b8e6c9481a75b56ec0640a6c73aaa1ee8fbe30",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_105_20",
+      "data": "3c1da994def89eb9596deaa3d4145aa1da8dc48f9c2ed3537a91abb7097c95bf",
+      "reduced": "543d9d8eefa249d19b193abffaa5184798c27cec09a9be5be816bc0fe19bae83",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_105_60",
+      "data": "94aae247ab9266559065d39d3fe5bf8cd8c1277b2c53077536227c54bccbf5f6",
+      "reduced": "263314755f21a5f6a7c30102543ad8fd41196b63316b36a71b927660f4eb739c",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    },
+    {
+      "key": "resnet50-cub_105_200",
+      "data": "e856bae2202c9e2cdef52967d521aeeefe4b0eb8eea691cc22db5d470e5b70a3",
+      "reduced": "73a12c3d9a46620705bc9488ab04ad228731189b0c69b7a171becd08b30698ec",
+      "parity": {
+        "A": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B1": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B2": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B3": {
+          "theta": 0.0,
+          "base": 0.0
+        },
+        "B4": {
+          "theta": 0.0,
+          "base": 0.0
+        }
+      }
+    }
+  ],
+  "private_bytes": 42189291092,
+  "input_sha_unchanged": true,
+  "counts": {
+    "pairs": 60,
+    "CE": 5400,
+    "decisions": 480,
+    "physical_batches": 300
+  }
+}

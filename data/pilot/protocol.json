@@ -1,0 +1,19 @@
+{
+  "tag": "B.R8.fixed-step.20261218.v1",
+  "task": "Retrospective follow-up; this internal freeze is not a public preregistration. Never append to the original experiment.",
+  "seeds": [42,43,44], "steps": [20,60,200], "draws": ["primary","sensitivity"],
+  "smoke": [42,60], "repeat_sentinel": [42,20],
+  "inputs": "nine retained pre-update ResNet-50 training-mode Stanford Cars captures, same 64 images, labels, buffers, d0 and all 18 saved subspaces, no training or pair re-selection",
+  "inputs_sha256": "inventory.json",
+  "initial_code_sha256": "4a43175e1ddec1623aef1f741b69d08fa3c98ae5a64018168f744cb3101e7ff9",
+  "original_driver_sha256": "45a0656c950356d341322e69294e90e4ffba3d4d8948d298894505b019ff2599",
+  "environment": "Python 3.12; torch 2.11.0+cu130; torchvision 0.26.0; numpy 2.4.4; original CUDA backend flags and per-capture state",
+  "damping": 1.0, "norm_ratio": 2.0, "repeats": 3,
+  "reference": "before advancing to new endpoints, restore and verify base loss/gradient, all three raw components at unit scale and full versus rest at the shorter length, as well as native basis screen, using the saved factors. No replacement by sum of measured losses. Strict native gate decisions must agree. Reference losses within 1e-4 absolute; model and norm relative and absolute tolerances as below.",
+  "tolerances": {"abs":1e-6,"grad_rel":1e-4,"hvp_rel":1e-3,"length_rel":1e-5,"loss_band":1e-4,"near_zero_ratio":1e-3,"native_screen":1e-4,"orthogonal_gram":1e-9,"map_match":1e-8},
+  "geometry": "F32 archived implementation. S64 saved columns, transform and represented inverse eigenfactors applied in double. Q64 same span and same stored reduced quadratic under symmetric inverse square root of the Gram matrix. No new randomized geometry. S64 separates changes from arithmetic and orthonormalization. Final corrections cast to native F32 before scaling and addition to d0. Recheck k, spectrum of Gram, project-lift and relative map norm. Compare final losses, not a map bound.",
+  "radii": "For each state, draw and map: separate unit-scale full, off and rest; equal lengths for full and rest at half the smaller norm, smaller norm, arithmetic midpoint of smaller and larger norm, and larger norm. Truncate neither at 1 nor by the step gate. Primary new comparison at the larger common length; the smaller and intermediate lengths characterize sensitivity. The anchor at the larger norm is unchanged. Record the original lengths, arm-specific factors, realised correction and full displacement lengths. Not a continuous line search.",
+  "assessment": "Each finite trial has three same-state actual loss reads, retain the first. Apply norm, damped model and loss tests separately against base only after recording raw values; rejection returns d0. Report raw and applied differences separately. Also check saved vectors and whitened vectors at the same original full/rest radii where these differ. Never use a shared multiplier as an equal-length comparison.",
+  "analysis": "all 18, original 17 with x>0, five original gains, original basis pass/fail, and both draws per checkpoint. Keep original sets fixed; reclassification is a separate outcome. Use signed raw full minus rest; below -0.0001 favours full, above 0.0001 favours rest. Do not equate unresolved to structural fallback. Include other outcomes and numerical failures. Show sign and gate changes after correction; same-weights measurements do not measure training effects. Historical grid stays distinct. No independent-draw inference.",
+  "limits": "No permission to replace network, precision of model, device type or batch; no overwriting originals, existing outputs, public releases, or interfering with occupied GPUs. Stop the affected measurement on input mismatch or unresolvable baseline disagreement. Do not silently drop such states."
+}

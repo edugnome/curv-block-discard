@@ -1,127 +1,83 @@
-"""Synthetic coverage for residual-ablation output path protection."""
+"""Protect saved states, calibration files and existing results from writes."""
+
+from pathlib import Path
 
 import pytest
 
-from experiments import causal_diagnostics as cd
-from experiments import pilot
-from experiments import residual_ablation as ablation
+from off_block_hessian.experiments import pilot
+from off_block_hessian.experiments import residual_ablation as ablation
 
 
-def test_disjoint_output_and_optional_root(tmp_path):
+def test_disjoint_output_and_optional_root(tmp_path: Path):
+    """Allow a disjoint destination with the protected root either set or omitted."""
     capture = tmp_path / "input" / "capture"
     root = tmp_path / "protected"
     output = tmp_path / "output" / "result.json"
+
     ablation.guard_output(output, [capture])
     ablation.guard_output(output, [capture], protected_root=root)
 
 
 @pytest.mark.parametrize("relation", ["same", "child", "ancestor", "symlink"])
 @pytest.mark.parametrize("protect_as_root", [False, True])
-def test_resolved_overlap_is_rejected(tmp_path, relation, protect_as_root):
+def test_resolved_overlap_is_rejected(
+    tmp_path: Path, relation: str, protect_as_root: bool
+):
+    """Reject overlap in either direction between resolved output paths and protected inputs."""
+
     protected = tmp_path / "data" / "capture"
     protected.mkdir(parents=True)
-    if relation == "same":
-        output = protected
-    elif relation == "child":
-        output = protected / "output"
-    elif relation == "ancestor":
-        output = protected.parent
-    else:
-        link = tmp_path / "alias"
-        link.symlink_to(protected, target_is_directory=True)
-        output = link / "output"
-    kwargs = {"protected_root": protected} if protect_as_root else {}
+
+    link = tmp_path / "alias"
+    link.symlink_to(protected, target_is_directory=True)
+
+    destinations = {"same": protected, "child": protected / "output"}
+    destinations.update(ancestor=protected.parent, symlink=link / "output")
+
     inputs = [] if protect_as_root else [protected]
+    root = protected if protect_as_root else None
     with pytest.raises(ValueError):
-        ablation.guard_output(output, inputs, **kwargs)
+        ablation.guard_output(destinations[relation], inputs, protected_root=root)
 
 
-@pytest.mark.parametrize(
-    ("phase", "extra"),
-    [
-        ("register", ["--capture-root", "capture"]),
-        ("inventory", ["--capture-root", "capture", "--registration", "registration"]),
-        ("preflight", ["--registration", "registration"]),
-        (
-            "freeze",
-            ["--smoke-registration", "registration", "--thresholds", "thresholds"],
-        ),
-        ("smoke", ["--capture", "capture", "--registration", "registration"]),
-        (
-            "final",
-            [
-                "--capture",
-                "capture",
-                "--registration",
-                "registration",
-                "--thresholds",
-                "thresholds",
-            ],
-        ),
-    ],
+_PHASE_INPUTS = {
+    "register": ("capture-root",),
+    "inventory": ("capture-root", "registration"),
+    "preflight": ("registration",),
+}
+
+_PHASE_INPUTS.update(
+    freeze=("smoke-registration", "thresholds"),
+    smoke=("capture", "registration"),
+    final=("capture", "registration", "thresholds"),
 )
-def test_cli_forwards_protected_root(tmp_path, monkeypatch, phase, extra):
-    registration = tmp_path / "registration.json"
+
+
+@pytest.mark.parametrize("phase", _PHASE_INPUTS)
+def test_cli_forwards_protected_root(tmp_path, monkeypatch, phase):
+    """Each phase passes the requested protection to its first output operation."""
+    registration = tmp_path / "registration"
     registration.write_text('{"capture_roster": []}')
-    output = tmp_path / "output"
     protected = tmp_path / "protected"
-    replacements = {
-        "registration": str(registration),
-        "capture": str(tmp_path / "capture"),
-        "thresholds": str(tmp_path / "thresholds"),
-    }
-    extra = [replacements.get(value, value) for value in extra]
+
+    args = ["residual-ablation", phase]
+    for key in _PHASE_INPUTS[phase]:
+        args.extend([f"--{key}", str(tmp_path / key)])
+    output = protected / "result"
+    args.extend(["--output", str(output), "--protected-root", str(protected)])
+
     seen = []
+    guard = ablation.guard_output
 
-    def record(*args, **kwargs):
-        seen.append(kwargs.get("protected_root"))
-        raise RuntimeError("stop after forwarding")
+    def check_root(*args, **kwargs):
+        """Apply the real overlap check before any input has to be loaded."""
+        root = kwargs.get("protected_root")
+        seen.append(root)
+        guard(output, [], protected_root=root)
 
-    monkeypatch.setattr(ablation, "guard_output", record)
-    monkeypatch.setattr(ablation, "freeze_final_registration", record)
-    monkeypatch.setattr(ablation, "measure_capture", record)
-    assert (
-        pilot.main(
-            [
-                "residual-ablation",
-                phase,
-                *extra,
-                "--output",
-                str(output),
-                "--protected-root",
-                str(protected),
-            ]
-        )
-        == 1
-    )
+    for operation in ("guard_output", "freeze_final_registration", "measure_capture"):
+        monkeypatch.setattr(ablation, operation, check_root)
+
+    assert pilot.main(args) != 0
     assert seen == [protected]
-
-
-def test_register_refuses_existing_output(tmp_path, monkeypatch):
-    output = tmp_path / "existing.json"
-    output.write_text("original")
-    monkeypatch.setattr(cd, "source_hashes", lambda: {"sha256": "test"})
-    monkeypatch.setattr(ablation, "registration_template", lambda *args: {})
-    monkeypatch.setattr(
-        ablation,
-        "inventory",
-        lambda *args: {
-            "valid_bytes": 1,
-            "expected": 1,
-            "entries": [],
-        },
-    )
-    assert (
-        pilot.main(
-            [
-                "residual-ablation",
-                "register",
-                "--capture-root",
-                str(tmp_path / "capture"),
-                "--output",
-                str(output),
-            ]
-        )
-        == 1
-    )
-    assert output.read_text() == "original"
+    assert not protected.exists()

@@ -1,0 +1,30 @@
+\input{preamble}
+\begin{document}
+\begin{preview}
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[x=1.35cm,y=1.35cm]
+    \node at (0,2.43) {(a) \(\|c\|=F\)};
+    \draw[->] (-1.94,0) -- (2.06,0) node[below] {\(\langle e,c\rangle\)};
+    \draw[->] (0,-.08) -- (0,1.99) node[right] {\(\|c_\perp\|\)};
+    \draw[dashed] (1.7,0) arc[start angle=0,end angle=180,radius=1.7];
+    \coordinate (f) at (1.16,{sqrt(1.7^2-1.16^2)});
+    \coordinate (bF) at (-.37,{sqrt(1.7^2-.37^2)});
+    \draw[dotted] (f) -- (1.16,0) node[below] {\(p\)};
+    \draw[->] (0,0) -- (bF) node[above left] {\(b_F\)};
+    \draw[->] (0,0) -- (f) node[above right] {\(f,c_U\)};
+    \fill (-.2072,{.56*sqrt(1.7^2-.37^2)}) circle[radius=1.3pt]
+      node[left] {\(b\)};
+    \node[below left] at (0,0) {\(0\)};
+    \node[left] at (-1.55,.65) {\(F\)};
+  \end{scope}
+  \begin{scope}[shift={(7.65cm,1.35cm)},x=1.35cm,y=1.35cm]
+    \node at (0,1.43) {(b) \(\langle e,c\rangle=p\)};
+    \draw[dashed] (0,0) circle[radius=.98];
+    \fill (0,0) circle[radius=1.2pt] node[below] {\(pe\)};
+    \draw[->] (0,0) -- (148:.98) node[above left] {\((c_U)_\perp\)};
+    \draw[->] (0,0) -- (30:.98) node[above right] {\(f_\perp\)};
+    \node[below] at (0,-.99) {\(\|(c_U)_\perp\|=\|f_\perp\|\)};
+  \end{scope}
+\end{tikzpicture}
+\end{preview}
+\end{document}

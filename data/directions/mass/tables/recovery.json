@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "unchanged_prefix": 31,
+  "rejected": 1,
+  "recovered_key": "resnet50-cub_101_60",
+  "untouched_completed": 13,
+  "traced_states": 14,
+  "probe_blocks": 315,
+  "diagnostic_max_abs_vs_P": 2.601354046616322e-07,
+  "max_abs_retry_vs_diagnostic": 2.7858141704584227e-07,
+  "ranking_changed_from_rejected": true,
+  "verified_offsets": [
+    15288,
+    15288,
+    15288,
+    15288,
+    15288,
+    15288,
+    15288,
+    15288,
+    15288,
+    15288,
+    15288,
+    15288,
+    15288,
+    15288
+  ],
+  "rejected_attempt_seconds": 432.3665070347488,
+  "probe_only_seconds": 107.76615745387971
+}

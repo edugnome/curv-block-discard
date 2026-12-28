@@ -1,0 +1,407 @@
+{
+  "resnet18-cars_101_20": {
+    "sha256": "de5d5f3108cb26693c7255e9cfb00e2a499ebb2417a4f68fece478afc584689f",
+    "utc": "2026-12-26T21:57:26.425622+00:00",
+    "readback": {
+      "seconds": 3.899142786860466,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_101_60": {
+    "sha256": "7b6c364b036d396ebd3a1e0bcae8bd175dc64941e5e949162d18ec8e6731671e",
+    "utc": "2026-12-26T21:59:34.648611+00:00",
+    "readback": {
+      "seconds": 2.971365924924612,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_101_200": {
+    "sha256": "55b04d84ce549c9b310844e995a6e11757e73cf837102c26553da56171466ca5",
+    "utc": "2026-12-26T22:01:20.094559+00:00",
+    "readback": {
+      "seconds": 3.5371052902191877,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_102_20": {
+    "sha256": "16fc30bd400085eede73de8950d6675e74a145ee08a574ce026b70e240e926e4",
+    "utc": "2026-12-26T22:03:02.469769+00:00",
+    "readback": {
+      "seconds": 2.6878715152852237,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_102_60": {
+    "sha256": "c3d93b66173d903524a4fb537632152115ba93851a6157f44b4a5a6861ae77d1",
+    "utc": "2026-12-26T22:04:47.888242+00:00",
+    "readback": {
+      "seconds": 3.5905940369702876,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_102_200": {
+    "sha256": "c810b8483a7ad01176683eda411390e2eacd0f17711cd8710b6720e9c94b327d",
+    "utc": "2026-12-26T22:06:30.703340+00:00",
+    "readback": {
+      "seconds": 2.908154600765556,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_103_20": {
+    "sha256": "7dac7488bcb84bf5d819e6c876fd83e61e76aaba0925518ff089d720aa8b2f8a",
+    "utc": "2026-12-26T22:08:16.198048+00:00",
+    "readback": {
+      "seconds": 3.8256398481316864,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_103_60": {
+    "sha256": "280ed993946c2a1737d5b8df1c095ada17407bf56ddd3b59b8c64b591bb7ef37",
+    "utc": "2026-12-26T22:09:59.465688+00:00",
+    "readback": {
+      "seconds": 2.90671693906188,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_103_200": {
+    "sha256": "b5acf23bb61dc2729a8f225c188f7a76382d2573f22c09d194c449aa1bdac93a",
+    "utc": "2026-12-26T22:11:43.178785+00:00",
+    "readback": {
+      "seconds": 2.904992653056979,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_104_20": {
+    "sha256": "bf7ebddc6b44bf782f8a51dd258d4d3f3a3125b79a5a74f0c7c1b6778bd4e61c",
+    "utc": "2026-12-26T22:13:29.495057+00:00",
+    "readback": {
+      "seconds": 3.7681477018631995,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_104_60": {
+    "sha256": "39334a89ce24846a4da67361ea96f86cc9ff993ad632494ae1010b7d9b94fd3a",
+    "utc": "2026-12-26T22:15:13.016414+00:00",
+    "readback": {
+      "seconds": 2.9209014996886253,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_104_200": {
+    "sha256": "ed70e437c947a00e14559478493deeeeb16d85b3493b9f1d915d6748a246405f",
+    "utc": "2026-12-26T22:16:59.232677+00:00",
+    "readback": {
+      "seconds": 3.996448650956154,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_105_20": {
+    "sha256": "182707d7a7d6adfb4cd5680e3447086a21a4ba0ca5818a044290c71d2e79e2fb",
+    "utc": "2026-12-26T22:18:42.301130+00:00",
+    "readback": {
+      "seconds": 2.751406386960298,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_105_60": {
+    "sha256": "80f22f7437d1cd895b1749666334e5955a2836700eca863e426ddf078ea57448",
+    "utc": "2026-12-26T22:20:22.942171+00:00",
+    "readback": {
+      "seconds": 2.357262663077563,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cars_105_200": {
+    "sha256": "da786362640ca42acc385c289052c3727a33db5ceb6ad309b1a313bababf45b3",
+    "utc": "2026-12-26T22:22:04.866309+00:00",
+    "readback": {
+      "seconds": 2.6639667279087007,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_101_20": {
+    "sha256": "c538e7ca3308257a32380a1c7670759dd01ff73d94221d292e8a0de266e25679",
+    "utc": "2026-12-26T22:23:50.104463+00:00",
+    "readback": {
+      "seconds": 3.506712702102959,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_101_60": {
+    "sha256": "3eab95bc7e5c4c0f2e53c76991c00843a2d310aa5a6a76b62145580a3f12b82d",
+    "utc": "2026-12-26T22:25:33.323466+00:00",
+    "readback": {
+      "seconds": 2.815198016818613,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_101_200": {
+    "sha256": "d2ad135663010c4bfb817e854d2542b62a85c2683f1b8fdf46f2de9eb30fc46d",
+    "utc": "2026-12-26T22:27:16.884610+00:00",
+    "readback": {
+      "seconds": 2.7467988627031446,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_102_20": {
+    "sha256": "cba5dd7500b18270db38ba7742e721861bd0e9061fadecf6e6ec903b404811ce",
+    "utc": "2026-12-26T22:29:01.236765+00:00",
+    "readback": {
+      "seconds": 3.536223964765668,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_102_60": {
+    "sha256": "e214970a77d578ac6f60dfca8e8fa21ff197ac1414d6406bad64ff6672f80c35",
+    "utc": "2026-12-26T22:30:43.563341+00:00",
+    "readback": {
+      "seconds": 2.7187744909897447,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_102_200": {
+    "sha256": "ae08108f7f46e5e2744db3959584d485c3acd26255504af8a034e028e6a5bc25",
+    "utc": "2026-12-26T22:32:28.317024+00:00",
+    "readback": {
+      "seconds": 3.5818510092794895,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_103_20": {
+    "sha256": "d97a8637633ec9ae5312251a5a71e2c3e6a768d9524d6eee5e8001b77ed7745f",
+    "utc": "2026-12-26T22:34:13.574020+00:00",
+    "readback": {
+      "seconds": 3.8525388399139047,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_103_60": {
+    "sha256": "c5023db547b5e77a41f133d626dab086bf14d3c5cd12731dad85a086af2f8333",
+    "utc": "2026-12-26T22:35:56.100665+00:00",
+    "readback": {
+      "seconds": 2.864890465978533,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_103_200": {
+    "sha256": "7b792684c6ed4a87c65bfc850638170303854e8f5f8734c603ce80b2c30dd9a2",
+    "utc": "2026-12-26T22:37:38.670173+00:00",
+    "readback": {
+      "seconds": 2.9305479172617197,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_104_20": {
+    "sha256": "94b14093046029e4cc02fff243a6d9962af4bd3d42047f1fb01cb30ff65a0247",
+    "utc": "2026-12-26T22:39:16.298264+00:00",
+    "readback": {
+      "seconds": 1.2646957850083709,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_104_60": {
+    "sha256": "1ca205abee7ccd2fc47e056fe0d84feba1422739f1c9f45db9f4655036ffee4a",
+    "utc": "2026-12-26T22:40:58.448945+00:00",
+    "readback": {
+      "seconds": 2.6128503340296447,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_104_200": {
+    "sha256": "89b8a7fe8e89152bed949b5a74401327a1469ed680e29930ff519fa4345e1dc1",
+    "utc": "2026-12-26T22:42:40.224218+00:00",
+    "readback": {
+      "seconds": 2.6263595232740045,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_105_20": {
+    "sha256": "21c84e633dfd8e1241f60db34c70ba36735f093581959be105c94918708535a2",
+    "utc": "2026-12-26T22:44:25.781603+00:00",
+    "readback": {
+      "seconds": 3.820258667692542,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_105_60": {
+    "sha256": "b9a83ddadb6732b1b41832a0edc55620c59cba535eaeafda4594e0769fa197d3",
+    "utc": "2026-12-26T22:46:10.875667+00:00",
+    "readback": {
+      "seconds": 3.7592124408110976,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet18-cub_105_200": {
+    "sha256": "d840f21c3b96fc959f52e3b734a24481e838d1c3235537a4d750a212306e0534",
+    "utc": "2026-12-26T22:47:53.873844+00:00",
+    "readback": {
+      "seconds": 3.040802154224366,
+      "peak_cuda_allocated": 8732380160,
+      "host_peak_kib": 2575596
+    }
+  },
+  "resnet50-cub_101_20": {
+    "sha256": "771b21cb0b36899f45919d4a491240dcb30ad7e407493a05da5ef6fb754f996e",
+    "utc": "2026-12-26T22:55:48.621871+00:00",
+    "readback": {
+      "seconds": 7.271660702768713,
+      "peak_cuda_allocated": 21360371712,
+      "host_peak_kib": 3366268
+    }
+  },
+  "resnet50-cub_101_60": {
+    "sha256": "137176f17c8c9cc34f1de60fcafe7013c0f149172e1cca29ab48b3893738b9a8",
+    "utc": "2026-12-27T11:48:09.572416+00:00",
+    "readback": {
+      "seconds": 6.009100374300033,
+      "peak_cuda_allocated": 21327918592,
+      "host_peak_kib": 3340084
+    }
+  },
+  "resnet50-cub_101_200": {
+    "sha256": "c735764767d2ae3bbd0eb8af09d766c493c71cd4397f74c9a9ab836f9915c707",
+    "utc": "2026-12-27T11:55:59.122146+00:00",
+    "readback": {
+      "seconds": 5.953161559998989,
+      "peak_cuda_allocated": 21327918592,
+      "host_peak_kib": 3362940
+    }
+  },
+  "resnet50-cub_102_20": {
+    "sha256": "02bde82baf5aa303a527a14e6207dfce92dafe1e3e03a240630f6df98a9d3356",
+    "utc": "2026-12-27T12:03:46.877645+00:00",
+    "readback": {
+      "seconds": 7.162050860002637,
+      "peak_cuda_allocated": 21581299712,
+      "host_peak_kib": 3487628
+    }
+  },
+  "resnet50-cub_102_60": {
+    "sha256": "fd9af35ac5fff3078c19bedb622a5d56e4f2f1b4045d3c2add7961628c0b4480",
+    "utc": "2026-12-27T12:11:39.335945+00:00",
+    "readback": {
+      "seconds": 7.0286116492934525,
+      "peak_cuda_allocated": 21599579648,
+      "host_peak_kib": 3487768
+    }
+  },
+  "resnet50-cub_102_200": {
+    "sha256": "62c19734ca1138e27463c9bcca09f42a7150a0d1b7fba1ca672789ba41364317",
+    "utc": "2026-12-27T12:19:27.769402+00:00",
+    "readback": {
+      "seconds": 5.943062379024923,
+      "peak_cuda_allocated": 21327918592,
+      "host_peak_kib": 3363964
+    }
+  },
+  "resnet50-cub_103_20": {
+    "sha256": "41aec53e0d5bea50d8943f9c9c2499ef5d042cd971327248bcbfffba19126aed",
+    "utc": "2026-12-27T12:27:19.858010+00:00",
+    "readback": {
+      "seconds": 7.046767806168646,
+      "peak_cuda_allocated": 21581299712,
+      "host_peak_kib": 3486912
+    }
+  },
+  "resnet50-cub_103_60": {
+    "sha256": "88db81482772d95c259702eba609a3bdd6b646e81c21db36ea16191ae44bd230",
+    "utc": "2026-12-27T12:35:08.255603+00:00",
+    "readback": {
+      "seconds": 5.943817196879536,
+      "peak_cuda_allocated": 21327918592,
+      "host_peak_kib": 3363616
+    }
+  },
+  "resnet50-cub_103_200": {
+    "sha256": "f530edb70aa7f6a0ecf4a590e8b59f2a0b77cf28b097a25e44a265e69a96e46b",
+    "utc": "2026-12-27T12:42:55.256095+00:00",
+    "readback": {
+      "seconds": 5.754464386031032,
+      "peak_cuda_allocated": 21327918592,
+      "host_peak_kib": 3363828
+    }
+  },
+  "resnet50-cub_104_20": {
+    "sha256": "c5bae3802234b794af39308d45629c29e0a9066e4e00252a17ebdd410a807cdc",
+    "utc": "2026-12-27T12:50:45.056727+00:00",
+    "readback": {
+      "seconds": 6.853990867733955,
+      "peak_cuda_allocated": 21581299712,
+      "host_peak_kib": 3484612
+    }
+  },
+  "resnet50-cub_104_60": {
+    "sha256": "748fddce74e61f6d9e0791c54b1064473edb537ef1cd9554dd909c665e0ab492",
+    "utc": "2026-12-27T12:58:30.693706+00:00",
+    "readback": {
+      "seconds": 5.756617159117013,
+      "peak_cuda_allocated": 21484942848,
+      "host_peak_kib": 3364628
+    }
+  },
+  "resnet50-cub_104_200": {
+    "sha256": "cc166212817e738c18615e2d5b1c5e6e285ae96e26f1605e1eaa85295b52254f",
+    "utc": "2026-12-27T13:06:17.314284+00:00",
+    "readback": {
+      "seconds": 5.845325524918735,
+      "peak_cuda_allocated": 21327918592,
+      "host_peak_kib": 3364376
+    }
+  },
+  "resnet50-cub_105_20": {
+    "sha256": "4d625c725c045480be603e582cf2a3805fb57768ab96f34f316ac1cce5c8c403",
+    "utc": "2026-12-27T13:14:06.504927+00:00",
+    "readback": {
+      "seconds": 6.799124462064356,
+      "peak_cuda_allocated": 21581299712,
+      "host_peak_kib": 3485480
+    }
+  },
+  "resnet50-cub_105_60": {
+    "sha256": "9b74f314afdfd07932760cf9ddd2e90355e0c0dfd63e85ff808441b8e5c0626a",
+    "utc": "2026-12-27T13:21:55.348815+00:00",
+    "readback": {
+      "seconds": 5.695737162139267,
+      "peak_cuda_allocated": 21327918592,
+      "host_peak_kib": 3364100
+    }
+  },
+  "resnet50-cub_105_200": {
+    "sha256": "972f600af53fde21ee16644dafff1c00f9baaa99a57b1f690e26dc4a99a0ee69",
+    "utc": "2026-12-27T13:29:40.832952+00:00",
+    "readback": {
+      "seconds": 5.780055833980441,
+      "peak_cuda_allocated": 21484942848,
+      "host_peak_kib": 3358260
+    }
+  }
+}

@@ -1,0 +1,27 @@
+\input{preamble}
+\newcommand{\actionpoints}[3]{%
+  \addplot[black!40,no marks,unbounded coords=jump] table[x=x,y=y]{data/action-#1-pairs.dat};
+  \addplot[only marks,black,mark=#2,mark size=1.7pt,
+           error bars/.cd,y dir=both,y explicit]
+      table[x=x,y=y,y error minus=minus,y error plus=plus]{data/action-#1-outer.dat};
+  \addplot[only marks,black,mark=#3,mark size=1.7pt,
+           error bars/.cd,y dir=both,y explicit]
+      table[x=x,y=y,y error minus=minus,y error plus=plus]{data/action-#1-stage.dat};}
+\begin{document}
+\begin{preview}
+\begin{tikzpicture}
+  \begin{groupplot}[group style={group size=2 by 1,horizontal sep=9mm,y descriptions at=edge left},
+    width=65mm,height=54mm,scale only axis,xmin=.5,xmax=1.1,ymode=log,ymin=.01,ymax=100,
+    xtick={.5,.6,.7,.8,.9,1,1.1},ytick={.01,.1,1,10,100},
+    xlabel={\(\mathcal C(v,w)\)},ylabel={\(\varepsilon(v,w)\)}]
+    \nextgroupplot[title={(a) K-FAC}]
+    \draw[dashed] (axis cs:.5,1)--(axis cs:1.1,1);
+    \actionpoints{kfac}{square*}{*}
+    \begin{scope}[font=\scriptsize,inner sep=1pt]\input{data/action-labels}\end{scope}
+    \nextgroupplot[title={(b) EKFAC}]
+    \draw[dashed] (axis cs:.5,1)--(axis cs:1.1,1);
+    \actionpoints{ekfac}{square}{o}
+  \end{groupplot}
+\end{tikzpicture}
+\end{preview}
+\end{document}

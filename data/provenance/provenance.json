@@ -1,0 +1,314 @@
+{
+  "archive_membership_separator": "!",
+  "archives": {
+    "E4": {
+      "bytes": 547403,
+      "checksum_members": {
+        "SHA256SUMS": 132
+      },
+      "filename": "E0-E4-results.zip",
+      "sha256": "94f37482ef1e56aaccd27606546ee07515c9775b4c774330daf790d877a69d02"
+    },
+    "M": {
+      "bytes": 1045118,
+      "checksum_members": {
+        "SHA256SUMS": 253
+      },
+      "filename": "KFAC-M45-reproducible.zip",
+      "sha256": "553ff21149079fa986fd1c51670cd06a0c14d95ca90571f2a4b741bfafda2adf"
+    },
+    "P": {
+      "bytes": 1958732,
+      "checksum_members": {
+        "SHA256SUMS": 400
+      },
+      "filename": "direction-2x2-results.zip",
+      "sha256": "d373a00ea6f1332045cc0dd04ded0bdcba4bdeb5e55339a67db0305f0f8ccfd2"
+    },
+    "S": {
+      "bytes": 7306593,
+      "checksum_members": {
+        "SHA256SUMS": 629
+      },
+      "filename": "KFAC-S60-reproducible.zip",
+      "sha256": "49cd7a930b97c5c2846dda901235beb17be4de66e47d83dbd1c427b3ec182b47"
+    },
+    "S2": {
+      "bytes": 11631602,
+      "checksum_members": {
+        "SHA256SUMS": 93
+      },
+      "filename": "Off-block-Hessian-S2.zip",
+      "sha256": "e480c584fe4d963e290b992bddedb00937d531fbcd7b668cbe7024a2667c24bc"
+    },
+    "S2!M45/KFAC-M45-reproducible.zip": {
+      "bytes": 1045118,
+      "checksum_members": {
+        "SHA256SUMS": 253
+      },
+      "sha256": "553ff21149079fa986fd1c51670cd06a0c14d95ca90571f2a4b741bfafda2adf"
+    },
+    "S2!measurements.zip": {
+      "bytes": 9871713,
+      "checksum_members": {
+        "S60/SHA256SUMS": 21,
+        "SHA256SUMS": 83
+      },
+      "sha256": "b5a5c57bc3cee3aaadbb2b06d77dc002d6bd57f6f96adb5410c7dc82bd197ba7"
+    },
+    "S2!measurements.zip!S60/KFAC-S60-records.zip": {
+      "bytes": 7248403,
+      "checksum_members": {
+        "SHA256SUMS": 628
+      },
+      "sha256": "eb57a9e6cce188cab86540e3e19563dd9ebb94f911f85e3c68fbffbe2ffb5069"
+    },
+    "S2!measurements.zip!correction-lengths.zip": {
+      "bytes": 173712,
+      "checksum_members": {
+        "SHA256SUMS": 9
+      },
+      "sha256": "9f4bfc0433fbd82908e1756830015a9d7354c1e5d602892d4f9fa71c3b895ab8"
+    },
+    "S2!measurements.zip!direction-2x2-results.zip": {
+      "bytes": 1900031,
+      "checksum_members": {
+        "SHA256SUMS": 399
+      },
+      "sha256": "a4cc7bb4e4c75218bd63203c305130c52f233f0e87cdbda6a771bbe41a439ed4"
+    },
+    "S2!measurements.zip!paired-followup.zip": {
+      "bytes": 93241,
+      "checksum_members": {
+        "SHA256SUMS": 16
+      },
+      "sha256": "59fd730534ac99e2ee7922736b6ab5229e19dcea130696ccbb5178580a7501e7"
+    },
+    "S2!measurements.zip!single-merge-analysis.zip": {
+      "bytes": 257547,
+      "checksum_members": {
+        "SHA256SUMS": 19
+      },
+      "sha256": "e3285daee4c1fc0be314b4bcb2858069d523ef340af0590839334ba83e0ae46c"
+    }
+  },
+  "journal": {
+    "m": {
+      "a_records": 45,
+      "b_records": 0,
+      "historical_p_container_sha256": "d373a00ea6f1332045cc0dd04ded0bdcba4bdeb5e55339a67db0305f0f8ccfd2",
+      "manifest_sha256": "a0cc1a1474c525fb08c404087c0f9e55f81456bbad79c3e4484b97b229307083",
+      "p_a_references_verified": 45,
+      "reference_json_sha256": "14fe55bc49cb48970abfc6808a0cc3412898473804a10b6b766d80ec240a9af4",
+      "source_tree_sha256": "b69dc32530ab079a1e50b075e322e35842b65bb46405f0dc246f685acb6d6176",
+      "sources_verified": 64
+    },
+    "p_freeze_comparison_with_shared_journal_source_tree": {
+      "resnet18-cars": {
+        "changed": 17,
+        "matched": 71,
+        "missing": 0
+      },
+      "resnet18-cub": {
+        "changed": 17,
+        "matched": 71,
+        "missing": 0
+      },
+      "resnet50-cars": {
+        "changed": 25,
+        "matched": 62,
+        "missing": 0
+      },
+      "resnet50-cub": {
+        "changed": 17,
+        "matched": 71,
+        "missing": 0
+      }
+    },
+    "p_protocol_sha256": "061ceb10fd81a792287ee113ee72b3d3606b58b9ddc5a0aec4e2e5af98f96ad6",
+    "s": {
+      "freeze_positions": {
+        "changed": 20,
+        "changed_source_files": [
+          "src/cars_e04/__init__.py",
+          "src/experiments/config.py",
+          "src/experiments/crossing/analysis.py",
+          "src/experiments/direction/records.py",
+          "src/experiments/direction/replay.py",
+          "src/experiments/direction/report.py",
+          "src/experiments/direction/snapshot.py",
+          "src/experiments/runner_exp10.py",
+          "src/hessian/spectrum.py",
+          "src/paper_data/analysis.py",
+          "src/paper_data/causal_pilot.py",
+          "src/paper_data/direction_matrix.py",
+          "src/paper_data/figures/direction.py",
+          "src/paper_data/manifests.py",
+          "src/paper_data/numbers.py",
+          "src/paper_data/tables/exp10.py",
+          "src/paper_data/tables/exp789.py",
+          "src/secondorder/subspace.py"
+        ],
+        "matched": 89,
+        "missing": 0
+      },
+      "freeze_utc": "2026-12-23T23:11:20.788475+00:00",
+      "frozen_protocol_sha256": "1e5d4357600d384b51fab48e1a8c607deac7c703d0d1f3e5d0d92e5bd967c2f1",
+      "included_protocol_sha256": "824ddcac63138d8d0cd8d6bc91051053c8a862ca18f97b2b9f8902691a2dcc3f",
+      "inputs_sha256": "df9b4939940f82fca5fbf9715593a930df2b9741ab99fdef346e2be9c8267eab",
+      "manifest_sha256": "53969836e96df858e494a57afed3386ec82fd424343ae79fd8d0c37c8056426a",
+      "p_a_and_b_match_matrix_json": 60,
+      "p_checkpoints": 60,
+      "p_oa": 39,
+      "pre_admission_manifest_sha256": "4ffaa2f4ee9b9a757ab9f082bf6ef300aadaec241ac10d822a7685e751a74546",
+      "pre_admission_utc": "2026-12-23T23:09:48.436251+00:00",
+      "recorded_observation_order": "P previously examined; S unopened",
+      "s_checkpoints": 60
+    }
+  },
+  "journal_differences": {
+    "m": {
+      "container_identical": true
+    },
+    "p": {
+      "changed_common_members": 26,
+      "changed_source_files": [
+        "src/cars_e04/__init__.py",
+        "src/experiments/config.py",
+        "src/experiments/crossing/analysis.py",
+        "src/experiments/direction/records.py",
+        "src/experiments/direction/replay.py",
+        "src/experiments/direction/report.py",
+        "src/experiments/direction/snapshot.py",
+        "src/experiments/runner_exp10.py",
+        "src/hessian/spectrum.py",
+        "src/paper_data/analysis.py",
+        "src/paper_data/causal_pilot.py",
+        "src/paper_data/direction_matrix.py",
+        "src/paper_data/figures/direction.py",
+        "src/paper_data/manifests.py",
+        "src/paper_data/numbers.py",
+        "src/paper_data/tables/exp10.py",
+        "src/paper_data/tables/exp789.py",
+        "src/secondorder/subspace.py"
+      ],
+      "identical_cell_members": 274,
+      "journal_only": 1,
+      "missing_from_journal": 2
+    },
+    "s": {
+      "changed_common_members": 23,
+      "changed_source_files": [
+        "src/cars_e04/__init__.py",
+        "src/experiments/config.py",
+        "src/experiments/crossing/analysis.py",
+        "src/experiments/direction/records.py",
+        "src/experiments/direction/replay.py",
+        "src/experiments/direction/report.py",
+        "src/experiments/direction/snapshot.py",
+        "src/experiments/runner_exp10.py",
+        "src/hessian/spectrum.py",
+        "src/paper_data/analysis.py",
+        "src/paper_data/causal_pilot.py",
+        "src/paper_data/direction_matrix.py",
+        "src/paper_data/figures/direction.py",
+        "src/paper_data/manifests.py",
+        "src/paper_data/numbers.py",
+        "src/paper_data/tables/exp10.py",
+        "src/paper_data/tables/exp789.py",
+        "src/secondorder/subspace.py"
+      ],
+      "identical_members": {
+        "data": 120,
+        "jobs": 220,
+        "reduced": 120,
+        "tables": 26
+      },
+      "journal_only": 0,
+      "missing_from_journal": 1
+    }
+  },
+  "originals": {
+    "m": {
+      "a_records": 45,
+      "b_records": 0,
+      "historical_p_container_sha256": "d373a00ea6f1332045cc0dd04ded0bdcba4bdeb5e55339a67db0305f0f8ccfd2",
+      "manifest_sha256": "a0cc1a1474c525fb08c404087c0f9e55f81456bbad79c3e4484b97b229307083",
+      "p_a_references_verified": 45,
+      "reference_json_sha256": "14fe55bc49cb48970abfc6808a0cc3412898473804a10b6b766d80ec240a9af4",
+      "source_tree_sha256": "b69dc32530ab079a1e50b075e322e35842b65bb46405f0dc246f685acb6d6176",
+      "sources_verified": 64
+    },
+    "p": {
+      "cells": {
+        "resnet18-cars": {
+          "design_sha256": "cd376bbe9801670b13867142328110793878d4b0ea1ce9bd60fdb1a506f10f24",
+          "from_archive": 88,
+          "from_git": 0,
+          "manifest_sha256": "9a446c0ffbecf68086d60c562ddaadccf98449ac5cde4dcc0331092be29988b7",
+          "source_tree_sha256": "6ef7b75e17def6cb753b2410c9854cba73bc18b4795445a72f5245257d047bfb",
+          "sources_verified": 88
+        },
+        "resnet18-cub": {
+          "design_sha256": "53aed0e1cb7a5047f7570c7b79c91e5825a8cd7731e9382478de76a78df94a10",
+          "from_archive": 88,
+          "from_git": 0,
+          "manifest_sha256": "ee2bfb1eebe56f4ed7a671d22db1a0ce3bc90d5712147023000c434cebf6ca6f",
+          "source_tree_sha256": "6ef7b75e17def6cb753b2410c9854cba73bc18b4795445a72f5245257d047bfb",
+          "sources_verified": 88
+        },
+        "resnet50-cars": {
+          "design_sha256": "1588f60c144a4144cbd3398da4d929f9b1879aee04f291374d3ec04aa349e8b1",
+          "from_archive": 17,
+          "from_git": 70,
+          "manifest_sha256": "34d461f06b8e89e248570aa23105e973b22bb2265b7a5862a92b6e6c44307ed3",
+          "source_tree_sha256": "626c099408a842d7dcfd16e2c44d350a1f4b1238c7eb50ec2b7882d14089702d",
+          "sources_verified": 87
+        },
+        "resnet50-cub": {
+          "design_sha256": "060db7d6ddcd0d626cd2597433e889d73dd3d8897e9e6d7532dd7ea729aae005",
+          "from_archive": 88,
+          "from_git": 0,
+          "manifest_sha256": "81003b613fd96195cdbe67e93538960a388ef642d98b356cf9cf30c90ced22cf",
+          "source_tree_sha256": "6ef7b75e17def6cb753b2410c9854cba73bc18b4795445a72f5245257d047bfb",
+          "sources_verified": 88
+        }
+      },
+      "e4_phase_files_equal": 30,
+      "extension_protocol_sha256": "a3be338ecfcf509deab23de1e6a00397b71fedd2c44fff1f488144ee678d9fb5",
+      "p_phase_source_links": 120,
+      "reference_git_commit": "3bc8c652955fc3fcf94763eaf934aef68f90944c"
+    },
+    "s": {
+      "freeze_positions": {
+        "changed": 0,
+        "changed_source_files": [],
+        "matched": 109,
+        "missing": 0
+      },
+      "freeze_utc": "2026-12-23T23:11:20.788475+00:00",
+      "frozen_protocol_sha256": "1e5d4357600d384b51fab48e1a8c607deac7c703d0d1f3e5d0d92e5bd967c2f1",
+      "included_protocol_sha256": "1e5d4357600d384b51fab48e1a8c607deac7c703d0d1f3e5d0d92e5bd967c2f1",
+      "inputs_sha256": "df9b4939940f82fca5fbf9715593a930df2b9741ab99fdef346e2be9c8267eab",
+      "manifest_sha256": "53969836e96df858e494a57afed3386ec82fd424343ae79fd8d0c37c8056426a",
+      "p_a_and_b_match_matrix_json": 60,
+      "p_checkpoints": 60,
+      "p_oa": 39,
+      "pre_admission_manifest_sha256": "4ffaa2f4ee9b9a757ab9f082bf6ef300aadaec241ac10d822a7685e751a74546",
+      "pre_admission_utc": "2026-12-23T23:09:48.436251+00:00",
+      "recorded_observation_order": "P previously examined; S unopened",
+      "s_checkpoints": 60
+    },
+    "staged_protocols": {
+      "protocols/M-mass.md": "93624fc7d57ce0468f47cec17f835835b7e5c1547873b459b15c3bac20fb1528",
+      "protocols/P-extension.md": "a3be338ecfcf509deab23de1e6a00397b71fedd2c44fff1f488144ee678d9fb5",
+      "protocols/P-reference-design.json": "1588f60c144a4144cbd3398da4d929f9b1879aee04f291374d3ec04aa349e8b1",
+      "protocols/P-resnet18-cars-design.json": "cd376bbe9801670b13867142328110793878d4b0ea1ce9bd60fdb1a506f10f24",
+      "protocols/P-resnet18-cub-design.json": "53aed0e1cb7a5047f7570c7b79c91e5825a8cd7731e9382478de76a78df94a10",
+      "protocols/P-resnet50-cub-design.json": "060db7d6ddcd0d626cd2597433e889d73dd3d8897e9e6d7532dd7ea729aae005",
+      "protocols/S-paired.md": "1e5d4357600d384b51fab48e1a8c607deac7c703d0d1f3e5d0d92e5bd967c2f1"
+    }
+  },
+  "schema": 1,
+  "scope": "Original source identities, protocol digests and measurement receipts."
+}

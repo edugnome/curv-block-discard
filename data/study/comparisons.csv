@@ -1,0 +1,10 @@
+sample,comparison,design
+"CIFAR-100, three runs per network",Off-block fraction by network and partition,Architecture criteria set in advance. Probe uncertainty assessed after observing the partition contrast.
+"Nine ResNet-50/Cars checkpoints, three separate runs",Same component added to the base step or to the remainder,Two draws and scale grid specified in advance. Sign changes examined after measurement.
+Reference: 15 ResNet-50/Cars checkpoints,Transverse directions on four other training batches,"Prespecified mean over steps 20 and 60 within each of five runs, then over runs."
+Extension: 45 checkpoints in three configurations,Model and loss on the construction batch at the shorter common length,"Disagreement criterion chosen after the reference series, before the extension."
+All 60 checkpoints ($15+45$),Full correction versus remainder at original and matched lengths,Descriptive counts. Subgroups selected after measurement.
+Repeat: same 60 checkpoints,Recurrence of the loss order of three corrections on the construction batch,Order chosen after P for testing in S.
+"Mass rule, same 45 extension checkpoints",Model and loss on $A$ at the shorter common length in P and M,"One primary comparison specified after P, before measuring M."
+"Base-step study, three runs per optimiser",Model error along the base step,"Separate trajectories for K-FAC, gradient descent and Adam."
+"30 epochs on Cars, three runs per method",Final accuracy and time per update with and without correction,Accepted corrections change the training trajectory.
