@@ -2,7 +2,7 @@
 
 Code and data for the article by **Maxim Bolshim and Alexander Kugaevskikh**.
 
-[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23914947.svg)](https://doi.org/10.5281/zenodo.23914947)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25713358.svg)](https://doi.org/10.5281/zenodo.25713358)
 
 [Reproduce the results](#reproduce-the-results) · [Experimental data](#experimental-data) · [Reproduction guide](REPRODUCTION.md) · [Citation](#citation)
 
@@ -169,8 +169,9 @@ make check PYTHON=python
 
 ## Citation
 
-Cite the software release and each dataset you use. The [Zenodo
-DOI](https://doi.org/10.5281/zenodo.23914947) below identifies the software series.
+Cite [this software release](https://doi.org/10.5281/zenodo.25713358) and each
+dataset you use. The [series DOI](https://doi.org/10.5281/zenodo.23914947)
+identifies all releases.
 The [preprint](https://arxiv.org/abs/2611.01335) describes an
 earlier stage of the study.
 
@@ -181,7 +182,7 @@ earlier stage of the study.
   year      = {2026},
   version   = {4.0.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23914947}
+  doi       = {10.5281/zenodo.25713358}
 }
 ```
 

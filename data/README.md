@@ -48,9 +48,9 @@ training trajectory always continued with the original K-FAC step.
 
 ## Separate datasets
 
-The repository includes the records for all the article tables and figures.
-For further analyses, follow the dataset links in the GitHub release notes
-to the corresponding records on Zenodo. Each index below lists the files in
+The [software release on Zenodo](https://doi.org/10.5281/zenodo.25713358)
+includes the records for all the article tables and figures. For further
+analyses, use the collections listed below. Each index identifies the files in
 one collection and the measurements they contain. Access to the network and
 pilot tensors depends on the terms of each record.
 

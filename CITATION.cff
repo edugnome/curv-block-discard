@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 title: "Do off-block Hessian terms help correct K-FAC steps?"
-message: "Please cite this software by title, authors and version. The concept DOI identifies the series."
+message: "Please cite this software release using its Zenodo DOI."
 type: software
 license: MIT
 version: "4.0.0"
-url: "https://doi.org/10.5281/zenodo.23914947"
+doi: "10.5281/zenodo.25713358"
+url: "https://doi.org/10.5281/zenodo.25713358"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23914947"
