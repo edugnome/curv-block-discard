@@ -1,10 +1,10 @@
 # Data for the article
 
-These data accompany _Do off-block Hessian terms help correct K-FAC steps?_
-Run `make smoke` in the repository root to see one of the comparisons.
-The SDK reads the study files directly from this directory. `make verify-data`
-checks the inputs against the [reference inventory](SHA256SUMS) and reconciles
-the observations, decisions and reduced systems by checkpoint.
+These data accompany [*Do off-block Hessian terms help correct K-FAC steps?*](../README.md).
+Run `make smoke` from the repository root to see one comparison. To check
+that the observations, decisions and reduced systems agree at each checkpoint,
+run `make verify-data`. It also checks the files in this directory against the
+[reference inventory](SHA256SUMS).
 
 ## One checkpoint
 
@@ -42,31 +42,44 @@ quadratic score and the loss on A must each be at most the corresponding base
 value. The three tests run in that order and allow equality. `off` and `ctrl_U`
 are diagnostic comparisons.
 
-After rejection the reported applied loss is `base` on the batch being
-evaluated. This is the loss the fallback would have produced. The actual
-training trajectory always continued with the original K-FAC step.
+For a rejected proposal, `applied-losses.csv` gives the loss of the K-FAC
+step on the batch being evaluated. The decision comes from A, even for B1–B4.
+Training itself continued with the original K-FAC step.
 
 ## Separate datasets
 
-The [software release on Zenodo](https://doi.org/10.5281/zenodo.25713358)
-includes the records for all the article tables and figures. For further
-analyses, use the collections listed below. Each index identifies the files in
-one collection and the measurements they contain. Access to the network and
-pilot tensors depends on the terms of each record.
+The [software release](https://doi.org/10.5281/zenodo.25713358) includes the measurements
+for every table and figure. For other calculations, choose the files you need
+from three datasets on Zenodo.
 
-| Collection                                 | Entry point                                                  | Unit of reuse                                                                    |
-| ------------------------------------------ | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
-| Off-block Hessian measurements             | `losses.csv`, `acceptance.csv`, `blocks.csv`, `geometry.csv` | One batch, proposal, group pair or construction                                  |
-| Network checkpoints and correction tensors | `checkpoints.csv`                                            | One network state, all five batches and all available constructions              |
-| Pilot tensors                              | `pilot.csv`                                                  | One early Cars state, both bases and activation diagnostics                      |
-| Pilot calibration and controls             | `controls.csv`                                               | Separate calibration, preliminary runs, a numerical repeat and step-600 reserves |
-| CIFAR-100 weights                          | `cifar.csv`                                                  | One training schedule and seed per ZIP, both architectures                       |
+| Dataset | Files to start with | What to look for |
+| --- | --- | --- |
+| [Measurements and CIFAR-100 weights](https://doi.org/10.5281/zenodo.25713651) | `losses.csv`, `acceptance.csv`, `blocks.csv`, `geometry.csv`, `cifar.csv` | Losses, acceptance decisions, block pairs and correction lengths. Each CIFAR-100 ZIP contains both architectures for one seed and schedule. |
+| [Network checkpoints](https://doi.org/10.5281/zenodo.25717241) | `checkpoints.csv` | One network state per ZIP, with all five batches and its correction factors |
+| [Pilot measurements and controls](https://doi.org/10.5281/zenodo.25717233) | `pilot.csv`, `controls.csv` | Nine states with both bases and activation diagnostics. The controls include calibration, preliminary runs, a numerical repeat and step-600 reserves. |
 
-Join the first two collections by `cell,seed,step`. Add `draw` for a construction
-and `batch` for an evaluation. For instance, `resnet18-cub_105_20.zip` contains
-`corrections/M.pt`. Its small system is `M/resnet18-cub_105_20.json` inside
-`reduced-systems.zip`. The corresponding raw observations use the same member
-name in `observations.zip`. The latter two ZIPs contain 165 records each.
+The example in the measurements README needs only `losses.csv`. To
+[recalculate the projection tables](../REPRODUCTION.md#work-with-one-checkpoint)
+on a CPU, download `observations.zip` and `reduced-systems.zip` (6.31 MB together).
+For the [last two rows of Table 2](../REPRODUCTION.md#cifar-100-profiles-for-table-2),
+use `cifar.csv` to locate the six final sets of weights in the three 300-epoch ZIPs.
+
+The checkpoint and pilot files require access approval. Read `RIGHTS.md`
+in the relevant dataset. For the [network example](../REPRODUCTION.md#repeat-a-network-evaluation),
+download `checkpoints.csv` and `resnet18-cub_105_20.zip` (2.19 GB). For the
+[pilot basis comparison](../REPRODUCTION.md#pilot-and-cifar-100-tensors), use
+`pilot.csv` and `pilot_42_60.tar.zst` (5.23 GB).
+
+Keep the files for each dataset together in a separate directory outside the
+software tree. The pilot dataset’s `pilot.csv` lists archives and checksums,
+whereas [`data/pilot/pilot.csv`](pilot/pilot.csv) in the software contains measurements.
+
+To match a measurement to a network state, join `states.csv` and
+`checkpoints.csv` on `cell,seed,step`. Add `draw` to identify a construction
+and `batch` to identify an evaluation. For example, `resnet18-cub_105_20.zip`
+contains `corrections/M.pt`. Look for `M/resnet18-cub_105_20.json` in
+`reduced-systems.zip` for its reduced system and in `observations.zip` for
+its measurements. Both ZIPs contain 165 records.
 
 `make export-data` reconstructs the losses, decisions, applied losses, pair
 scores, geometry, model scores and construction index in CSV form. Blank squared
@@ -123,20 +136,20 @@ networks, obtain [Stanford Cars](https://www.kaggle.com/datasets/eduardo4jesus/s
 [CIFAR-10 and CIFAR-100](https://www.cs.toronto.edu/~kriz/cifar.html) and any
 required pretrained weights from their providers under the applicable terms.
 The ImageNet-32 profile uses the downsampled ImageNet training and validation
-splits from the local `benjamin-paine/imagenet-1k-32x32` dataset cache. Frozen decoder measurements require the
-weights and tokenisers for Qwen2.5-0.5B and Llama-3.2-1B under their own licences.
+splits from the local `benjamin-paine/imagenet-1k-32x32` dataset cache. For the
+frozen decoders, obtain the weights and tokenisers for Qwen2.5-0.5B and
+Llama-3.2-1B under their respective licences.
 CUB permits non-commercial research and educational use. Some CUB images may
-also occur in ImageNet. The software and compact dataset supply numerical
-measurements. The separate network and pilot archives include transformed
-images and fine-tuned weights. The source providers' terms govern the use
+also occur in ImageNet. The checkpoint and pilot archives include
+transformed images and fine-tuned weights. The source providers' terms govern the use
 and redistribution of those inputs.
 
 ## Measurement history
 
-The [four study designs](provenance/protocols/) give the training inputs,
-model settings and schedules. The **Off-block Hessian measurements for K-FAC steps** dataset
-preserves the original dated specifications in `study-design.zip`, under
-`protocols/`. The [source inventory](provenance/provenance.json) identifies
+The [four study designs](provenance/protocols/) describe the training inputs,
+model settings and schedules. To read the original dated specifications,
+open `protocols/` in `study-design.zip` from the
+[measurements dataset](https://doi.org/10.5281/zenodo.25713651). The [source inventory](provenance/provenance.json) identifies
 those documents by digest and distinguishes them from later editorial versions.
 The 120 P/S observations and reduced systems agree with the originals.
 The [pilot protocol](pilot/protocol.json) retains the wording and settings
@@ -148,11 +161,11 @@ model scores exceeded one fifth. The remaining setting has recorded ratios
 of actual to predicted reduction. `summary.json` reports the decision under
 `supporting.damping_screen`.
 
-A technical attempt at mass selection failed the comparison of probe estimates.
-The [diagnostic records](directions/mass/checks/) preserve the failed attempt
-separately from the 45 accepted measurements. The first 31 measurements stood;
-the [probe traces](directions/mass/traces.jsonl) cover the remaining 14. The
-immediate cause of the drift remains unknown.
+One attempt to select pairs by mass failed the check on the probe estimates.
+We kept the [failed attempt](directions/mass/checks/) separate from the 45
+measurements used in the analysis. We retained the first 31 measurements
+and recorded [probe traces](directions/mass/traces.jsonl) for the remaining 14.
+The cause of the discrepancy remains unknown.
 
 ## Spectral diagnostics
 

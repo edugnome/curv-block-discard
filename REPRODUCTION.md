@@ -1,23 +1,53 @@
 # Reproducing the results
 
-Start with the included measurements to [recalculate the tables](#tables) and
-[render the figures](#figures). To evaluate a new update, you need just
-[one checkpoint](#work-with-one-checkpoint). To regenerate the checkpoint
-itself, start with the [original training inputs](#recreate-the-tensors-from-the-training-inputs).
+To [recalculate the tables](#tables) and [render the figures](#figures),
+start with the [software archive](https://doi.org/10.5281/zenodo.25713358). It includes
+the measurements you need. What you download next depends on the question:
+
+- To [study the correction subspace](#work-with-one-checkpoint) on a CPU, use
+  the two small ZIPs in [Measurements](https://doi.org/10.5281/zenodo.25713651). This record
+  also contains the [CIFAR-100 weights](#cifar-100-profiles-for-table-2).
+- To [measure loss at a new correction length](#repeat-a-network-evaluation),
+  choose one of the [60 network checkpoints](https://doi.org/10.5281/zenodo.25717241).
+- To [repeat the comparison of bases](#pilot-and-cifar-100-tensors), use one
+  of the [nine pilot checkpoints](https://doi.org/10.5281/zenodo.25717233).
+
+The checkpoint and pilot files require access approval. The [data guide](data/README.md#separate-datasets)
+gives the filenames and download sizes. To regenerate a checkpoint from
+scratch, start with the [original training inputs](#recreate-the-tensors-from-the-training-inputs).
 
 ## Installation and first check
 
-Choose either uv or pip and run the commands from the repository root.
-The examples assume Linux, Python 3.12 and GNU Make. We tested the offline
+The examples use Linux, Python 3.12 and GNU Make. We tested the offline
 calculations with CPython 3.12.14 and 3.12.16.
+
+**From Git:** run `export SOURCE="$PWD"` in the directory containing
+`pyproject.toml`. Skip the unpacking step below.
+
+**From Zenodo:** set `SOURCE_ZIP` to the absolute path of the software ZIP,
+then unpack it and enter the source directory:
+
+```sh
+unset SOURCE
+unpack=$(mktemp -d "$PWD/software.XXXXXXXX") &&
+  unzip -q "$SOURCE_ZIP" -d "$unpack" &&
+  cd "$unpack"/*/ &&
+  test -f pyproject.toml && test -f data/SHA256SUMS &&
+  export SOURCE="$PWD"
+```
+
+If extraction fails, check the ZIP and its location before installing.
+
+Install with [uv](#install-with-uv) or [pip](#install-with-pip). Keep the environment active and
+run the examples from `"$SOURCE"` unless indicated otherwise. Use absolute
+paths for datasets and caches. Choose a new output directory for each run.
 
 ### Install with uv
 
-The project declares its dependencies in [pyproject.toml](pyproject.toml).
-[uv.lock](uv.lock) records the exact versions and file hashes for installation.
-We used uv 0.13.7.
-Start in a fresh checkout: `uv sync` makes `.venv` match the selected packages
-and removes packages outside that selection. Choose one command:
+[pyproject.toml](pyproject.toml) lists the dependencies and [uv.lock](uv.lock)
+fixes their versions and file hashes. We used uv 0.13.7. Choose one command
+below. Start with a fresh environment because `uv sync` removes packages
+from `.venv` that fall outside the selected set.
 
 | Task                                      | Command                                           |
 | ----------------------------------------- | ------------------------------------------------- |
@@ -88,11 +118,10 @@ Ruff, mypy and the CPU tests.
 
 ## Tables
 
-Each calculation writes to a new directory. From a different working
-directory, use `off-block-hessian reproduce OUTPUT --root SOURCE --tables-only`,
-where `SOURCE` contains `data/` and `figures/`. The [data guide](data/README.md)
-locates the observation tables, reduced systems and original trial records.
-The Python wheel contains the library; use the source distribution for the records.
+Run these commands from the source directory, choosing a new output directory
+for each calculation. The Python wheel supplies the library. The source archive
+or checkout also contains `data/` and `figures/`. See the [data guide](data/README.md)
+for the observation tables, reduced systems and original trial records.
 
 | Command                                         | Output                                                        |
 | ----------------------------------------------- | ------------------------------------------------------------- |
@@ -101,7 +130,10 @@ The Python wheel contains the library; use the source distribution for the recor
 | `make export-data OUT=runs/records`             | Individual observations, decisions and derived contrasts      |
 | `off-block-hessian export --paired runs/paired` | Paired sensitivity results and an independent numerical check |
 
-`tables.txt` lists the rows in reading order. [The index](data/study/tables.csv)
+From another directory, run `off-block-hessian reproduce runs/tables --root "$SOURCE" --tables-only`
+to read the same inputs and write the results to a new `runs/tables` there.
+
+Open `tables.txt` to read the tables in article order. [The index](data/study/tables.csv)
 gives their TeX filenames in `tables/main/` and `tables/s1/`. In the main
 article Table 1 describes the comparisons. Table B.1 counts the sampling
 units. Table H.6 evaluates a two-dimensional quadratic example. The other
@@ -120,8 +152,9 @@ In the first output, subtract `A.rest` from `A.full` to obtain the original
 contrast in Table E.4. Subtract `A.rest_F` instead to compare at the length
 of the full correction. For the other length subtract `A.rest` from
 `A.full_B`. These differences round to −0.02451, +0.04416 and +0.03707.
-The full correction wins the first comparison and loses both matched ones.
-The table uses the unrounded observations throughout.
+The full correction gives lower loss at the proposed lengths, but the
+remainder gives lower loss at both matched lengths.
+We used the unrounded observations for all three comparisons.
 
 To calculate the first contrast on the four other training minibatches:
 
@@ -154,30 +187,32 @@ are repeated evaluations of one checkpoint.
 | Selection by mass (L)                              | [Loss reversals and bounds on the projected action](src/off_block_hessian/analysis/transfer_mass.py)                                                                                                |
 
 The [design files](data/provenance/protocols/) specify the initial weights,
-splits, training schedules and probe budgets. The 15 ResNet-50/Cars checkpoints
-supplied the reference result. The comparison between the model and the measured loss at
-the shorter length was then specified for 45 further checkpoints. The two
-constructions in Tables F.1-F.5 use the same 60 checkpoints. For the early
-contrasts we average steps 20 and 60 within each run and then average the
-five runs within each configuration. Step 200 is reported separately.
+splits, training schedules and probe budgets. We first measured 15 checkpoints
+on ResNet-50/Cars. For the next 45, we specified in advance how to compare the
+model prediction with the measured loss at the shorter length. Tables F.1–F.5
+compare two constructions at the same 60 checkpoints. For the early contrasts
+we average steps 20 and 60 within each run, then average the five runs within
+each configuration. We report step 200 separately.
 
-For the mass rule, each construction has its own shorter matched length.
-Only the coupling-ranked construction has measurements on the four other
-batches. Among 32 checkpoints with a model-loss disagreement under both
-rules on A, the remainder still won on B in six under the primary rule.
-The model ranking comes from A. M was evaluated on A alone, so the possible
-number of joint disagreements on B ranges from zero to six.
+When comparing the two pair-selection rules, use each construction’s own
+shorter matched length. At 32 checkpoints the model and the measured loss on A
+favoured different directions under both rules. On B, the remainder still gave
+lower mean loss at six of those checkpoints under the original coupling rule.
+The model ranking comes from A. We evaluated the mass rule on A alone, so the
+number of disagreements shared by both rules on B could be anywhere from zero
+to six.
 
 ### Which checkpoints account for both results?
 
-The full correction beat the remainder at 24 primary checkpoints. At 17 of
-these, adding the off-block component to the K-FAC step alone raised the loss.
-At 15, the remainder won at both matched lengths. How often did both observations
-hold at the same checkpoint?
+On the original minibatch, the full correction gave lower loss than the
+remainder at 24 checkpoints. At 17 of the 24, adding the off-block component
+to K-FAC alone raised the loss. At 15 of the 24, the remainder gave lower loss
+at both matched lengths. How often did both observations hold at the same
+checkpoint?
 
-Run `make export-data OUT=runs/records` once from the source directory. The
-following calculation uses `losses.csv` and the Python standard library. If
-you downloaded the table separately, substitute its path below.
+Use `losses.csv` from `make export-data OUT=runs/records` or download it from
+[Measurements](https://doi.org/10.5281/zenodo.25713651) and substitute its path below. The
+example uses the Python standard library.
 
 ```python
 import csv
@@ -212,8 +247,10 @@ keep all three steps of each `(cell, seed)` together.
 
 ### Score a different length with the reduced model
 
-Return to ResNet-18/CUB, run 105, step 20. Halve the full correction and keep the map
-and base step. The Gram matrix accounts for the measured basis geometry.
+What does the quadratic model predict if we halve the full correction but
+keep the K-FAC step fixed? For ResNet-18/CUB, run 105, step 20, we can answer
+this with the reduced system included in the software. Its Gram matrix accounts
+for the lengths and relative orientations of the basis vectors.
 
 ```python
 from pathlib import Path
@@ -238,9 +275,10 @@ the [forward evaluation](#repeat-a-network-evaluation) below.
 ## Figures
 
 Install pdfLaTeX, TikZ, PGFPlots 1.18 or later, `preview`, `lmodern` and the
-AMS packages. We checked the figures with TeX Live 2025. Run `python3 reproduce.py runs/figures` from the source root.
-The command uses the same calculation as `make reproduce`. Add `--tables-only`
-to produce just the editable templates, coordinates and tables.
+AMS packages. We checked the figures with TeX Live 2025. From the source
+directory, run `python3 reproduce.py runs/figures` or use `make reproduce`
+with your chosen `OUT` directory. Add `--tables-only` to the Python command
+if you want just the editable templates, coordinates and tables.
 
 | Figure                                                         | File under `figures/` in the output directory |
 | -------------------------------------------------------------- | --------------------------------------------- |
@@ -253,47 +291,70 @@ to produce just the editable templates, coordinates and tables.
 Figure 1 is a geometric illustration. The [plot exporter](src/off_block_hessian/reporting/figures/article.py)
 computes the remaining coordinates from measurements. The checkpoint tables
 include the loss contrasts and their plotting coordinates. Figure A.1 uses
-medians and quartiles over 450 refreshes per corrected method. The simultaneous
-intervals in J.1 come from 360 paired probe observations.
+medians and quartiles over 450 refreshes per corrected method. To match the
+label spacing in Supplement S1, set `inner xsep=4pt,inner ysep=4pt` in place
+of `inner sep=1pt` in the label scope of `action.tex` before rendering. The
+simultaneous intervals in J.1 come from 360 paired probe observations.
 
 ## Work with one checkpoint
 
-The **Off-block Hessian measurements for K-FAC steps** dataset contains the
-observations as CSV tables and the reduced systems for P, S and M. Set
-`MEASUREMENTS` to the directory containing `observations.zip` and
-`reduced-systems.zip`. The following calculation uses NumPy and SciPy on the CPU:
+You can study the effect of projecting the off-block contribution without
+loading a network. To measure a new loss instead, skip to the
+[network example](#repeat-a-network-evaluation).
+
+The [measurements dataset](https://doi.org/10.5281/zenodo.25713651) contains the
+observations as CSV tables and the reduced systems for P, S and M. Download
+`observations.zip` (1,025,139 bytes) and `reduced-systems.zip` (5,281,442 bytes)
+into a separate directory and keep them zipped. Set `MEASUREMENTS` to its
+absolute path. With the base installation, the following calculation runs on
+the CPU without images or checkpoint access:
 
 ```sh
 off-block-hessian data project "$MEASUREMENTS" runs/projected
 ```
 
-This reconstructs the projected fraction of the off-block action and checks
-the signed quadratic contrasts at the shorter matched length for M. The article
-uses the bounds available at the time. The direct calculation for M uses the
-Gram matrices recovered subsequently from the saved factors. In the four cases with
-overlapping bounds, the two rules selected the same pairs in the same order.
-`mass-capture.csv` reports the original classification and the direct estimates
-side by side. The absolute differences in those four cases are below 7 × 10⁻⁸.
+`projected-action.csv` shows how much of the off-block action lies in each
+of the 165 subspaces. For the mass rule (M), `mass-contrast-check.csv` compares
+the signed quadratic contrasts from the reduced model with the direct
+measurements at the shorter matched length.
+
+For M, the article reports bounds. We later recovered the Gram matrices from
+the saved factors and calculated the fractions directly. `mass-capture.csv`
+shows both results. In the four cases where the bounds overlapped, the two
+rules selected the same pairs in the same order and the fractions differed
+by less than 7 × 10⁻⁸.
 
 ### Repeat a network evaluation
 
-Install the `measure` extra. Set `STATES` to a directory containing
-`checkpoints.csv` from the **Network checkpoints and correction tensors**
-dataset. The example uses just `resnet18-cub_105_20.zip` (2.19 GB). Save it
-in the same directory. Allow temporary space for its largest member.
+Install the `measure` extra and request access to the
+[network checkpoints](https://doi.org/10.5281/zenodo.25717241). For this example, download
+`checkpoints.csv` and just one ZIP, `resnet18-cub_105_20.zip` (2,193,703,113
+bytes, or 2.19 GB). Allow another 739 MB of temporary space for its largest
+member. Set `STATES` to the absolute path of the directory containing both files.
 
-For a public file, you can have the SDK fetch the ZIP using the catalogue.
-Set `RECORD` to the version's Zenodo record URL, including `/records/` and
-the numeric identifier. If you already have the ZIP, start at `export ZIP`
-below. For restricted files use the authorised download interface.
-
-```sh
-off-block-hessian data fetch "$STATES/checkpoints.csv" resnet18-cub 105 20 \
-  --base-url "$RECORD" --output "$STATES"
-```
+The following check compares the size and SHA-256 of the ZIP with its entry
+in `checkpoints.csv`, then verifies the files inside it:
 
 ```sh
 export ZIP="$STATES/resnet18-cub_105_20.zip"
+python - "$ZIP" "$STATES/checkpoints.csv" <<'PY'
+import sys
+from pathlib import Path
+from off_block_hessian.records.checkpoints import Checkpoint, read_index
+
+zip_path, index_path = map(Path, sys.argv[1:])
+rows = [row for row in read_index(index_path) if row["filename"] == zip_path.name]
+if len(rows) != 1 or zip_path.stat().st_size != rows[0]["bytes"]:
+    raise ValueError("Missing index entry or ZIP size mismatch")
+Checkpoint.open(zip_path, sha256=rows[0]["sha256"]).verify()
+print("ZIP and members verified")
+PY
+```
+
+Keep `ZIP` set in the same shell and use the file you downloaded from Zenodo.
+The SDK’s `data fetch` command works only with publicly downloadable files.
+
+```sh
 off-block-hessian data inspect "$ZIP" --draw P
 off-block-hessian data export "$ZIP" runs/one
 
@@ -303,15 +364,18 @@ off-block-hessian regenerate reduced "$ZIP" --draw M --output runs/mass.json
 off-block-hessian regenerate corrections "$ZIP" --draw P --output runs/vectors.pt
 ```
 
-`inspect` and `export` read the observations. `replay` restores the weights,
-buffers and training modes, and measures all nine losses again. It reports
-absolute errors on CPU by default. In our CPU run the largest absolute
-difference from the saved losses was 4.77 × 10⁻⁷ for both P on A and S on B3.
-This value describes those two examples. `--device cuda:0` selects a compatible GPU.
-The coefficients and decisions belong to A even when evaluating B. M covers A only.
-`reduced` recovers the small signed system; `corrections` solves from the saved
-residual projections, lifts the results and constructs the transverse control.
-It compares all four vectors with the originals, then saves them on the CPU.
+`inspect` and `export` read the saved observations. `replay` restores the
+weights, buffers and training modes, then measures all nine losses again.
+By default, `replay` runs on a CPU. The largest absolute difference from the
+saved losses was 4.77 × 10⁻⁷ in each example (P on A and S on B3). Use
+`--device cuda:0` to run on a GPU. Evaluations on B use the coefficients and
+decisions from A. The mass rule covers A only.
+
+For M, `regenerate reduced` recovers the signed reduced Hessian used to
+score proposals. For P, `regenerate corrections` uses the absolute eigenvalues
+and the saved residual projections to reconstruct the three corrections and
+the transverse control. It compares all four vectors with the originals
+before saving them on the CPU.
 
 We can now measure the loss at the half-length used in the
 [quadratic example](#score-a-different-length-with-the-reduced-model):
@@ -330,11 +394,11 @@ with evaluation(state) as trial:
     print(trial.loss(trial.d0 + 0.5 * vectors["full"]))
 ```
 
-For this additional example, the CPU calculation gave a cross-entropy of
-about 2.22260. The argument to `loss` is the entire displacement in the group order recorded in `state.pt`. In the same
-context `cur = trial.curvature()` gives `cur.flat_grad` and
-`cur.hvp(trial.d0)` at the unmodified weights. These derivative calculations
-need substantially more memory than a forward evaluation.
+At half length we measured a cross-entropy of 2.22260 on the CPU. Pass the
+entire displacement to `loss`, in the group order recorded in `state.pt`.
+Within the same `with` block, `cur = trial.curvature()` gives access to
+`cur.flat_grad` and `cur.hvp(trial.d0)` at the unmodified weights. These
+derivative calculations need substantially more memory than a forward pass.
 
 ### Recreate the tensors from the training inputs
 
@@ -344,9 +408,9 @@ Set `CUB` to the directory containing `images/`, `images.txt`,
 cache containing `hub/checkpoints/resnet18-f37072fd.pth`. For ResNet-50 use
 `hub/checkpoints/resnet50-11ad3fa6.pth` in the same cache.
 
-The first command initialises the classifier to reproduce the sampler stream,
-keeps the weights fixed and rebuilds A and B1-B4. For this single-checkpoint
-comparison, `STATES` contains [the ZIP for step 20](#repeat-a-network-evaluation).
+The first command initialises the classifier to reproduce the order in which
+the sampler drew the images. It then rebuilds A and B1–B4 at fixed weights.
+For this comparison, `STATES` contains [the ZIP for step 20](#repeat-a-network-evaluation).
 
 ```sh
 off-block-hessian regenerate batches resnet18-cub 105 --step 20 \
@@ -370,7 +434,7 @@ That directory must contain the ZIPs for steps 20, 60 and 200.
 
 To regenerate the weights, gradient, K-FAC step, subspaces and corrections,
 start a **new training run**. Set `GPU` to one allocated CUDA device. Use a new
-absolute output directory on a filesystem that supports hard links. The first
+absolute output directory on a file system that supports hard links. The first
 command starts from the original images and pretrained weights. The remaining
 commands compare and package one of the three states it produces.
 
@@ -398,7 +462,8 @@ For the registered multi-run protocol see [Primary construction](#primary-constr
 `compare` aligns examples, parameters, buffers and group-major displacements.
 It compares the induced maps in parameter space and reports relative errors
 using the archived norm. If the ranks differ, the report lists both spectra and
-the command returns a non-zero status. Numerical errors are descriptive.
+the command returns a non-zero status. For equal ranks, use the reported
+errors to judge how closely the two runs agree.
 
 ### Pilot and CIFAR-100 tensors
 
@@ -418,33 +483,46 @@ off-block-hessian regenerate auxiliary cifar --data-root "$CIFAR" \
   --output "$PWD/runs/cifar"
 ```
 
-By default the pilot calibrates the endpoint repeatability floor at run 42,
-step 60. To use the original floor, supply `--endpoint-thresholds`
-with `endpoint-thresholds.json` from **Pilot calibration and controls**. That
-calibration used a separate capture with the same seed and step. The three
-step-600 reserve probes and the numerical repeat form a separate control set.
+For runs 42–44 the pilot saves checkpoints at steps 20, 60, 200 and 600.
+The first three steps in each run give the nine states used to study endpoint
+derivatives, fixed activation decisions and the two residual constructions.
+The three step-600 probes and the numerical repeat are separate controls.
+
+By default the pilot estimates the repeatability threshold at run 42, step 60.
+To reuse the original threshold, request access to the [pilot dataset](https://doi.org/10.5281/zenodo.25717233)
+and pass the path to `endpoint-thresholds.json` with `--endpoint-thresholds`.
+The original calibration used different weights at the same seed and step.
 The residual comparison has its own calibration in either case.
 
-The pilot captures steps 20, 60, 200 and 600 for runs 42-44. The first three
-per run supply the nine states used for endpoint derivatives, fixed activation
-decisions and the two residual constructions. For the historical basis
-comparison, set `PILOT` to the directory containing `pilot.csv` and
-`pilot_42_60.tar.zst` from the **Pilot tensors** dataset. Use GNU tar and
-Zstandard to extract the archive into a fresh directory:
+To compare bases at the saved weights, download `pilot.csv` and
+`pilot_42_60.tar.zst` (5,233,209,546 bytes, or 5.23 GB) from the pilot dataset.
+Set `PILOT` to the absolute path of their directory. Compare the archive size
+and SHA-256 with the entry in that `pilot.csv`. The software’s
+`data/pilot/pilot.csv` contains measurements rather than archive checksums.
 
 ```sh
-mkdir -p runs/saved-pilot
+wc -c "$PILOT/pilot_42_60.tar.zst"
+sha256sum "$PILOT/pilot_42_60.tar.zst"
+```
+
+Once both values match, extract the archive with GNU tar and Zstandard.
+Allow a further 6.26 GB in a fresh directory and make one allocated CUDA
+device visible for the basis comparison:
+
+```sh
+mkdir -p runs
+mkdir runs/saved-pilot
 tar --zstd -xf "$PILOT/pilot_42_60.tar.zst" -C runs/saved-pilot
 
-off-block-hessian measure basis --root "$PWD" --inputs runs/saved-pilot \
+off-block-hessian measure basis --root "$SOURCE" --inputs runs/saved-pilot \
   --pilot-index "$PILOT/pilot.csv" --seed 42 --step 60 --output runs/basis.json
 ```
 
-This last command uses one CUDA device. The index links the distributed JSON,
-from which machine paths have been removed, to the original inventory. Use this
-index for the distributed pilot states.
+The `--pilot-index` argument lets the software check the downloaded JSON
+against the original record even though we removed machine-specific paths
+from the distributed copy.
 
-The CIFAR-100 jobs train ResNet-18 and Plain-18 from scratch for seeds 42-44.
+The CIFAR-100 jobs train ResNet-18 and Plain-18 from scratch for seeds 42–44.
 The 100-epoch schedule saves epochs 0, 50 and 100; the 300-epoch schedule
 saves every 25 epochs including zero. Keep the two schedules separate. For the
 [partition comparison](#comparing-partitions-on-cifar-100) use the six final
@@ -479,12 +557,12 @@ local inputs. For pretrained decoders include the `llm` extra.
 
 ### Primary construction
 
-The registered multi-run protocol uses `nvidia-smi` to record the GPU inventory
-and hard links to write completed records. Check that both are available before
-`inventory`. Set `GPU` to the allocated device. The recorded
-runs used a Quadro RTX 6000. The largest recorded primary allocation was
-19.61 GiB. Additional space is needed for model state, the saved subspace and
-four prepared batches per checkpoint. For example, with `CUB` and `CACHE`
+Before running `inventory`, check that `nvidia-smi` is available and the
+output file system supports hard links. Set `GPU` to the allocated device.
+We used a Quadro RTX 6000 for these measurements. The largest GPU memory
+allocation we recorded for the primary construction was 19.61 GiB. Allow
+disk space for the model state, the subspace and four additional batches
+at each checkpoint. For example, with `CUB` and `CACHE`
 pointing to the CUB data and the Torch cache:
 
 ```sh
@@ -500,30 +578,32 @@ Use the same `--profile` and `--run` arguments before each action. The profiles
 are `resnet50-cars`, `resnet18-cars`, `resnet18-cub` and `resnet50-cub`.
 Use the [local files and cache](#recreate-the-tensors-from-the-training-inputs)
 for the selected profile. CUB uses the 5,994 official training images.
-Cars uses a fixed stratified
-split of 6,442 training and 1,702 validation images.
+For Cars we used a fixed stratified split of 6,442 training and 1,702
+validation images.
 
 1. Run `smoke --seed 9001 --steps 20 60` and then `freeze`. The technical run is excluded from all estimates.
-2. For each seed 101-105, in order, use `capture --seed SEED --steps 20 60 200`. These are zero-based steps immediately after factor refresh and before the update.
+2. For each seed 101–105, in order, use `capture --seed SEED --steps 20 60 200`. These are zero-based steps immediately after factor refresh and before the update.
 3. Run `measure --seed SEED --phase A` followed by `measure --seed SEED --phase B` before advancing to the next seed. The trajectory itself follows ordinary K-FAC.
 4. Run `verify`. For the combined analysis, use `off-block-hessian analyse matrix --cells runs/primary --output runs/matrix` after all four profiles have completed.
 
 ### New probes at saved checkpoints
 
 Use `off-block-hessian measure sensitivity fingerprint --runs runs/primary`
-to identify the four completed runs. Check that the input records are those
-intended for the repeat. For a new series pass `--primary-sha256 HASH` with that
-digest to **every** subsequent stage, including `resume` and `verify`. The
-default identifies the original series.
+to identify the completed measurements for all four configurations. Check
+that the fingerprint matches the series you want to repeat. The default
+fingerprint identifies the original series. For a new series, pass its digest
+as `--primary-sha256 HASH` at **every** stage, including `resume` and `verify`.
 
-Pass `--runs runs/primary --out runs/rebuilt` to each stage of
-`off-block-hessian measure sensitivity`: `preflight`, `freeze`, `measure`,
-then `verify`. Free space on the output volume must exceed 65 GiB at `freeze`.
-For `measure` or `resume`, supply `--locks DIR`, an existing shared lock
-directory for the allocated device. The device must be idle and expose
-more than 23,000 MiB free before admission. Resume uses completed phase records
-and preserves the subspace already built for a checkpoint. To analyse a
-completed repeat use `off-block-hessian export --paired --root runs/rebuilt runs/comparison`.
+Run `off-block-hessian measure sensitivity` with `preflight`, `freeze`,
+`measure` and `verify`, in that order. Pass `--runs runs/primary --out runs/rebuilt`
+to each stage. You need more than 65 GiB of free disk space at `freeze`.
+For `measure` and `resume`, set `--locks DIR` to an existing shared lock
+directory for the allocated GPU. The GPU must be idle with more than
+23,000 MiB of free memory.
+
+`resume` keeps the completed phases and the subspace already built for each
+checkpoint. To analyse a completed repeat, run
+`off-block-hessian export --paired --root runs/rebuilt runs/comparison`.
 
 ### Selection by block mass
 
@@ -532,22 +612,25 @@ off-block-hessian analyse pairs --cells runs/primary --design runs/design
 off-block-hessian measure mass preflight --runs runs/primary --design runs/design --out runs/mass
 ```
 
-Next run the same `measure mass` command with `measure` and then `verify`
-in place of `preflight`. Use `off-block-hessian analyse pairs --design runs/design --series runs/mass --out runs/pair-comparison`.
+Repeat the `measure mass` command with `measure` and then `verify` in place
+of `preflight`. To compare the results, run
+`off-block-hessian analyse pairs --design runs/design --series runs/mass --out runs/pair-comparison`.
+
 The mass rule ranks the 15 pairs by squared block norm and takes the top
 three. The coupling rule takes at most three pairs above 0.1. All 15 enter
-the off-block action in either construction. CUDA probe sequences depend on both the
-seed and the shape of each random request. New primary measurements record
-this layout. The mass run checks it and the coupling estimates before ranking.
-The archived comparisons use the stored measurements. If a batch of probes
-exhausts CUDA memory during accumulation, the estimator can retry that batch
-once, with the original shape and an unchanged random stream. A failed draw,
+the off-block action in either construction.
+
+CUDA probe sequences depend on both the seed and the shape of each random
+request. Each new primary run records those shapes. Before ranking the pairs
+by mass, the software checks both the shapes and the coupling estimates.
+If a batch of probes exhausts CUDA memory during accumulation, the estimator
+can retry that batch once with the same shape and random stream. A failed draw,
 a failed calibration product or a second memory failure stops the measurement.
 
 ### Other experiments
 
-`measure pilot` exposes the endpoint-gradient and residual comparisons.
-Use `analyse endpoints` to collect the verified endpoint records and
+`measure pilot` compares endpoint gradients and residuals. To collect the
+results, use `analyse endpoints` for the verified endpoint measurements and
 `analyse ablation` for the final residual runs. Both require explicit output
 paths. `measure geometry` checks the stored factor geometry, and `measure basis`
 re-evaluates the native and two double-precision representations for a pilot
@@ -576,10 +659,14 @@ off-block-hessian train profiles --profile a1 --seeds 42 43 44 \
 ```
 
 The last two rows compare stage and layer partitions at the end of 300 epochs.
-Table J.2 follows the training schedule using 100 probes. Table 2 uses a
-separate measurement with **3,000 probes** on the final weights. Set `WEIGHTS`
-to the directory containing the three `cifar100_300epochs_*.zip` files from
-**CIFAR-100 weights**. Use `unzip` to extract just the six final state dictionaries:
+For the longer schedule, `phi` in `cifar.csv` uses 100 probes. Table J.2 uses
+the 300-probe estimate at each checkpoint (`phi_by_probes["300"]` in
+`results.json`). Table 2 uses a separate measurement with
+**3,000 probes** on the final weights. Download the three
+`cifar100_300epochs_*.zip` files (3.48 GB in total) and `cifar.csv` from the
+[measurements dataset](https://doi.org/10.5281/zenodo.25713651). Set `WEIGHTS`
+to the absolute path of the directory containing them. Use `unzip` to extract
+just the six final state dictionaries into a fresh directory:
 
 ```sh
 mkdir -p runs
@@ -589,8 +676,15 @@ for seed in 42 43 44; do
 done
 ```
 
-Set `CIFAR` to the parent of the extracted `cifar-100-python/` directory.
-The full local CIFAR-100 distribution supplies the test batch for this run:
+Compare `sha256sum runs/cifar-final/checkpoints/*.pt` and the extracted file
+sizes with the corresponding member rows in `cifar.csv`. Those hashes identify
+the extracted files, not the ZIPs. If extracting full archives, use a separate
+fresh directory for each: the two schedules share some member names.
+
+Set `CIFAR` to the absolute path of the parent of the extracted
+`cifar-100-python/` directory. The full local CIFAR-100 distribution supplies
+the test batch for this run. With the `measure` extra installed and an allocated
+CUDA device visible:
 
 ```sh
 off-block-hessian train profiles --profile a1 --seeds 42 43 44 --epochs 300 \
@@ -599,7 +693,8 @@ off-block-hessian train profiles --profile a1 --seeds 42 43 44 --epochs 300 \
   --output-dir runs/cifar-3000
 ```
 
-The command measures the restored weights and writes `runs/cifar-3000/results.json`.
+The command measures the Hessian at the restored weights and writes
+`runs/cifar-3000/results.json`.
 The recorded comparison uses the [original observations](data/reporting/exp8_a1_long_gran_m3000/results.json).
 For the other image profiles use `train profiles` with the following options
 and a fresh `--output-dir` for each run:

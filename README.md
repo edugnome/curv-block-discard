@@ -8,17 +8,19 @@ Code and data for the article by **Maxim Bolshim and Alexander Kugaevskikh**.
 
 ## Overview
 
-A change in the weights of one layer can affect the gradient in another.
-The off-block terms of the loss Hessian describe these interactions between
-groups of parameters.
+Changing the weights of a feature extractor can alter the gradient of the loss
+with respect to the classifier weights. The off-block terms of the loss Hessian
+describe these interactions between groups of parameters.
 
 K-FAC uses an approximation to the Fisher matrix to choose the initial step.
-We use the Hessian to calculate the residual of the damped quadratic model
-at that step.
-At fixed weights we apply the same linear map twice: first to the full residual,
-then to the remainder after subtracting the off-block contribution. We call
-the resulting vectors the full and remainder corrections. Their difference
-is the off-block component.
+Can we use the off-block terms of the Hessian to improve that step?
+
+At the K-FAC step we compute the gradient of a damped quadratic model. We
+call this gradient the residual. Applying a linear map to the residual gives
+the full correction. Removing the off-block contribution before applying
+the same map gives the remainder. Both corrections use the same subspace,
+built from selected off-diagonal Hessian blocks. Their difference is the
+off-block component.
 
 Consider ResNet-18 on CUB-200-2011 at step 20 of run 105 (Supplement S1, Table E.4).
 The K-FAC step brought the cross-entropy to 2.54388. Adding the off-block component
@@ -30,17 +32,22 @@ remainder and increased its length by 15.6% to match the full correction. The lo
 fell to 1.92265, below that of the full correction. Shortening the full correction to
 the original length of the remainder gave the same ordering.
 
-We made these comparisons at 60 checkpoints from 20 runs of ResNet-18 and ResNet-50
-on Stanford Cars and CUB-200-2011. Before the acceptance tests, the full correction
-beat the remainder on the construction minibatch at 24 checkpoints. At 17 of those
-24, the off-block component raised the loss on its own. **At 15 of the 24, the
-remainder won at both matched lengths.**
+We compared the proposed updates before acceptance at 60 checkpoints from
+20 runs of ResNet-18 and ResNet-50 on Stanford Cars and CUB-200-2011. The full
+correction gave lower loss than the remainder on the original minibatch at
+24 checkpoints. At 17 of these, the off-block component raised the loss on its
+own. At 15 of the 24, the remainder gave lower loss at both matched lengths.
+
+In 14 of the 24 cases the full correction also improved on K-FAC. On four other
+training minibatches, mean loss favoured the full correction over both
+alternatives at 15 checkpoints. Only three of the original 14 retained this
+advantage.
 
 ## Installation
 
-The GitHub repository includes the measurements for all the tables and figures.
-On Linux with Python 3.12, GNU Make and uv, run these commands from the
-repository root:
+Both this repository and the [software archive](https://doi.org/10.5281/zenodo.25713358)
+include the measurements for every table and figure. On Linux with Python 3.12,
+GNU Make and uv, start in the directory containing `pyproject.toml`:
 
 ```sh
 uv sync --locked
@@ -53,8 +60,8 @@ The [installation guide](REPRODUCTION.md#installation-and-first-check) also cove
 pip, the full PyTorch environment and how to check the installation.
 
 `make smoke` prints the losses from the example above. From the same directory,
-run the following Python code to compare the two starting points and then
-match the correction lengths:
+use Python to see how the effect of the off-block component depends on where
+you add it, then compare the corrections at the same length:
 
 ```python
 from pathlib import Path
@@ -98,8 +105,8 @@ The [checkpoint measurements](data/directions/) and [pilot observations](data/pi
 ship with the software. The base installation computes tables and figure
 coordinates on a CPU. `make export-data OUT=runs/records` writes
 `runs/records/losses.csv`. Each row gives the losses of nine proposed or
-reference updates on one minibatch. A negative difference between `full`
-and `rest` favours the full correction.
+reference updates on one minibatch. A negative value of `full` minus `rest`
+favours the full correction.
 
 Use `cell`, `seed` and `step` to find the same network state across constructions.
 P selects block pairs by normalised coupling. S repeats P at the same weights
@@ -107,16 +114,26 @@ with new random probes and starting vectors. M selects pairs by squared block
 norm at 45 of the 60 checkpoints. P and S cover the construction batch A and
 four further training batches B1–B4. M covers A only.
 
-The [reuse examples](REPRODUCTION.md#which-checkpoints-account-for-both-results) show
-how to find the checkpoints shared by the two subsets and predict the effect of
-halving a correction. For other questions, the [companion datasets](data/README.md#separate-datasets)
-on Zenodo let you download just the inputs you need:
+Did the two effects in the opening example occur together elsewhere?
+Use `losses.csv` to [find the checkpoints](REPRODUCTION.md#which-checkpoints-account-for-both-results)
+where the off-block component raised the loss on its own and matching the
+correction lengths reversed the ranking.
 
-| Question                                                     | Data and calculation                                                                                                                                                                               |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| How much of the off-block action lies in each subspace?      | [Off-block Hessian measurements](REPRODUCTION.md#work-with-one-checkpoint): `observations.zip` and `reduced-systems.zip`                                                                           |
-| What loss would a different step give?                       | [Network checkpoints and correction tensors](REPRODUCTION.md#repeat-a-network-evaluation): one ZIP from `checkpoints.csv`                                                                          |
-| How sensitive are the results to the basis or the partition? | [Pilot tensors and CIFAR-100 weights](REPRODUCTION.md#pilot-and-cifar-100-tensors): `pilot.csv` and `cifar.csv` index separate studies; `controls.csv` identifies the pilot calibration and checks |
+You can also [predict the effect of halving a correction](REPRODUCTION.md#score-a-different-length-with-the-reduced-model)
+with the reduced model. To measure the loss at that length, you need the
+weights and the minibatch.
+
+| Calculation | Where to get the data |
+| --- | --- |
+| [Calculate how much of the off-block action lies in the subspace](REPRODUCTION.md#work-with-one-checkpoint) | [Measurements](https://doi.org/10.5281/zenodo.25713651): `observations.zip` and `reduced-systems.zip` |
+| [Measure loss at a different correction length](REPRODUCTION.md#repeat-a-network-evaluation) | [Network checkpoints](https://doi.org/10.5281/zenodo.25717241): `checkpoints.csv` and one ZIP |
+| [Compare two bases for the same subspace](REPRODUCTION.md#pilot-and-cifar-100-tensors) | [Pilot measurements and controls](https://doi.org/10.5281/zenodo.25717233): `pilot.csv` and one archive; `controls.csv` lists the separate checks |
+| [Compare partitions of the Hessian](REPRODUCTION.md#comparing-partitions-on-cifar-100) | [CIFAR-100 weights](https://doi.org/10.5281/zenodo.25713651): `cifar.csv` and the three 300-epoch ZIPs |
+
+The [data guide](data/README.md#separate-datasets) shows which files to
+download from each of the three datasets and how to match their records.
+Access to the network checkpoints and pilot files is restricted. The original
+providers’ terms apply to the images and weights.
 
 To [regenerate the tensors](REPRODUCTION.md#recreate-the-tensors-from-the-training-inputs),
 start with the training images and initial weights. `regenerate batches`
@@ -134,8 +151,9 @@ The commands below use the base installation and the included measurements.
 | Inspect the [mass-ranked construction](REPRODUCTION.md#selection-by-block-mass) | `off-block-hessian inspect resnet18-cub 105 20 --draw M` | Mass-ranked proposals on A                  |
 | Compare P with S                                                                | `off-block-hessian export --paired runs/paired`          | Paired outcomes, model checks and a report  |
 
-For [new measurements](REPRODUCTION.md#new-measurements), install
-`python -m pip install '.[measure]'`. The guide describes the
+For [new measurements](REPRODUCTION.md#new-measurements), run
+`uv sync --locked --extra measure` or `python -m pip install '.[measure]'`,
+depending on how you installed the software. The guide describes the
 [primary construction](REPRODUCTION.md#primary-construction), the
 [repeat at saved checkpoints](REPRODUCTION.md#new-probes-at-saved-checkpoints)
 and the [CIFAR-100 comparison in Table 2](REPRODUCTION.md#cifar-100-profiles-for-table-2).
@@ -171,9 +189,8 @@ make check PYTHON=python
 
 Cite [this software release](https://doi.org/10.5281/zenodo.25713358) and each
 dataset you use. The [series DOI](https://doi.org/10.5281/zenodo.23914947)
-identifies all releases.
-The [preprint](https://arxiv.org/abs/2611.01335) describes an
-earlier stage of the study.
+identifies all releases. The [preprint](https://arxiv.org/abs/2611.01335)
+describes an earlier stage of the study.
 
 ```bibtex
 @software{bolshim2026offblockhessian,
